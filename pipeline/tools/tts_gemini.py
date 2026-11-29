@@ -14,6 +14,11 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 # 2.5 Pro TTS has no free quota (429); 3.8 Flash TTS reads the style instruction aloud. Keep this pinned.
 DEFAULT_MODEL = "gemini-2.5-flash-preview-tts"
 
+# Narrator pool for story-telling (Gemini prebuilt voices). "--voice random" picks one per run.
+STORY_VOICES = ["Charon", "Sadaltager", "Gacrux", "Algenib", "Iapetus", "Schedar",
+                "Rasalgethi", "Orus", "Sulafat", "Kore", "Vindemiatrix", "Despina"]
+FALLBACK_VOICE = "Charon"
+
 
 def call(url, key, body=None):
     req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),
@@ -31,7 +36,10 @@ def main():
     if len(a) < 2:
         sys.exit(__doc__)
     src, out = a[0], a[1]
-    voice = a[a.index("--voice") + 1] if "--voice" in a else "Charon"
+    voice = a[a.index("--voice") + 1] if "--voice" in a else "random"
+    if voice == "random":
+        import random
+        voice = random.SystemRandom().choice(STORY_VOICES)
     model = a[a.index("--model") + 1] if "--model" in a else None
     key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY is not set")
     sc = json.load(open(src))
@@ -57,6 +65,11 @@ def main():
             return
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code}: {e.read()[:400]!r}"
+            if e.code == 400 and voice != FALLBACK_VOICE and "voice" in last.lower():
+                print(f"voice {voice} rejected, falling back to {FALLBACK_VOICE}", file=sys.stderr)
+                voice = FALLBACK_VOICE
+                body["generationConfig"]["speechConfig"]["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] = voice
+                continue
             if e.code in (400, 401, 403):
                 break
         except Exception as e:
