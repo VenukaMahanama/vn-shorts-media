@@ -1,0 +1,16 @@
+The Tower That a War Saved: credits for third-party material
+
+Voiceover: supplied by the user ("Generated_Audio_November_29_2026_-_6_10PM.wav"), used unchanged apart from gentle compression and loudness normalisation.
+
+Fonts (SIL Open Font License 1.1, from github.com/google/fonts):
+  Quicksand (Andrew Paglinawan)
+  Josefin Sans (Santiago Orozco)
+
+Code libraries:
+  three.js r170 (MIT)
+  Lemo-Opuscar core tools and the Low-poly Isometric Island post and sea shaders (see the library's LICENSE)
+
+Word timing: PocketSphinx forced alignment (BSD-2-Clause), used offline for subtitle sync only.
+
+All 3D geometry, animation and subtitles were generated in code for this film. There is no music and no sound effects, by request.
+The Pisa buildings and rival cities are simplified stylised stand-ins, not reconstructions.
