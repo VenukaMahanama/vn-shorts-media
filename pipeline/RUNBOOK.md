@@ -67,8 +67,8 @@ For every state file whose stage is not `scheduled` or `skipped`:
 - If there's no reply and it's 22:00 or later: `skipped`, with a one-line email.
 
 **script_approved: Voice and render** (set `stage: working`, `working_since` now, and push first):
-1. Voice: `GEMINI_API_KEY=… python3 pipeline/tools/tts_gemini.py days/D/script.json /tmp/D/vo.wav --voice Charon`. If it fails, email the owner the error text without the key, and leave the stage at `script_approved` so the next hour retries.
-2. Timings: `$L/.venv/bin/python pipeline/tools/align.py days/D/script.json /tmp/D/vo.wav days/D/`. This writes `words.json` and `cues.json`.
+1. Voice: `GEMINI_API_KEY=… python3 pipeline/tools/tts_gemini.py days/D/script.json /tmp/D/vo.wav --voice Charon` (pinned to gemini-2.5-flash-preview-tts on the free tier; don't switch models: newer ones read the style note aloud). If it fails, email the owner the error text without the key, and leave the stage at `script_approved` so the next hour retries.
+2. Timings: `$L/.venv/bin/python pipeline/tools/align.py days/D/script.json /tmp/D/vo.wav days/D/`. This writes `words.json` and `cues.json`. **It must report `"method": "pocketsphinx"`.** If it falls back, the voice probably said extra or different words. Generate the voice once more. If it falls back again, run free recognition (PocketSphinx `Decoder()` with no alignment text) and compare. If the take is wrong, email the owner instead of rendering.
 3. Film: use the `lemo-opuscar` skill with the Low-poly Isometric Island style (STYLE.md is fixed), size **1080×1920**, 24 fps.
    - **Start from `pipeline/example-film/`**, the Pisa Reel's working code: renderer, post, sea, hex tiles, drop/pop/rise curves, subtitle HUD, date tiles and the title end card. Copy it to `days/D/film/` and rebuild the world and the shot list for the new story. Keep the engine; never reuse Pisa's story or props.
    - Write a short TREATMENT.md first. Every key visual lands on a spoken word, taken from `words.json`.

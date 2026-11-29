@@ -10,7 +10,9 @@ Writes a 24 kHz mono 16-bit WAV. Uses only the standard library.
 import base64, json, os, sys, time, urllib.request, urllib.error, wave
 
 API = "https://generativelanguage.googleapis.com/v1beta"
-PREFERRED = ["gemini-2.5-pro-preview-tts", "gemini-2.5-flash-preview-tts"]
+# Tested 2026-11-29 on the owner's free tier: 2.5 Flash TTS works and reads only the script.
+# 2.5 Pro TTS has no free quota (429); 3.8 Flash TTS reads the style instruction aloud. Keep this pinned.
+DEFAULT_MODEL = "gemini-2.5-flash-preview-tts"
 
 
 def call(url, key, body=None):
@@ -21,22 +23,7 @@ def call(url, key, body=None):
 
 
 def pick_model(key, want=None):
-    if want:
-        return want
-    names = []
-    url = f"{API}/models?pageSize=200"
-    try:
-        names = [m["name"].split("/")[-1] for m in call(url, key).get("models", [])]
-    except Exception as e:
-        print("model list failed, using default:", e, file=sys.stderr)
-    tts = [n for n in names if "tts" in n.lower()]
-    for p in PREFERRED:
-        if p in tts:
-            return p
-    if tts:   # newest-looking TTS model: prefer pro, then flash
-        tts.sort(key=lambda n: ("pro" not in n, n), reverse=False)
-        return tts[0]
-    return PREFERRED[-1]
+    return want or DEFAULT_MODEL
 
 
 def main():
