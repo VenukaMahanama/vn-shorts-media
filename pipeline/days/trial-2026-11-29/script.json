@@ -1,0 +1,33 @@
+{
+ "title": "The Tower Saved by a Radio Signal 📡",
+ "topic": "The Eiffel Tower was due to be scrapped in 1909; its value as a military radio antenna saved it, and in 1914 its station intercepted German messages before the Marne counter-attack.",
+ "hook": "The Eiffel Tower was supposed to be torn down.",
+ "style": "Read this as a calm, curious history narrator for a short video: clear, warm, gently dramatic, steady pace",
+ "chunks": [
+  {"say": "The Eiffel Tower", "show": "The Eiffel Tower"},
+  {"say": "was supposed to be torn down.", "show": "was supposed to be torn down."},
+  {"say": "Built for the eighteen eighty nine World's Fair,", "show": "Built for the 1889 World's Fair,"},
+  {"say": "it only had a twenty year permit.", "show": "it only had a 20-year permit."},
+  {"say": "Famous artists called it", "show": "Famous artists called it"},
+  {"say": "monstrous and useless.", "show": "\"monstrous and useless.\""},
+  {"say": "By nineteen oh nine,", "show": "By 1909,"},
+  {"say": "it was set to be scrapped.", "show": "it was set to be scrapped."},
+  {"say": "So Gustave Eiffel turned his tower", "show": "So Gustave Eiffel turned his tower"},
+  {"say": "into a giant laboratory.", "show": "into a giant laboratory."},
+  {"say": "Weather stations, experiments,", "show": "Weather stations, experiments,"},
+  {"say": "and one strange new idea.", "show": "and one strange new idea."},
+  {"say": "Radio.", "show": "Radio."},
+  {"say": "A Morse code signal flew from the tower", "show": "A Morse code signal flew from the tower"},
+  {"say": "to the Pantheon, four kilometers away.", "show": "to the Panthéon, 4 km away."},
+  {"say": "The army noticed.", "show": "The army noticed."},
+  {"say": "A giant iron antenna", "show": "A giant iron antenna"},
+  {"say": "was suddenly too useful to destroy.", "show": "was suddenly too useful to destroy."},
+  {"say": "Paris renewed its permit for seventy years.", "show": "Paris renewed its permit for 70 years."},
+  {"say": "Then in nineteen fourteen,", "show": "Then, in 1914,"},
+  {"say": "its radio station caught German messages", "show": "its radio station caught German messages"},
+  {"say": "during the Battle of the Marne,", "show": "during the Battle of the Marne,"},
+  {"say": "helping France plan a counter attack.", "show": "helping France plan a counter-attack."},
+  {"say": "The tower they wanted to scrap", "show": "The tower they wanted to scrap"},
+  {"say": "ended up listening for the enemy.", "show": "ended up listening for the enemy."}
+ ]
+}

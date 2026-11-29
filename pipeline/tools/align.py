@@ -23,12 +23,28 @@ def to16k(src):
     return p
 
 
+_DICT = None
+
+
+def stand_in(word):
+    """A dictionary word spelled like an unknown one (names, places), used only for timing."""
+    global _DICT
+    import difflib, glob, pocketsphinx
+    if _DICT is None:
+        f = glob.glob(os.path.join(os.path.dirname(pocketsphinx.__file__), "model", "**", "*.dict"), recursive=True)[0]
+        _DICT = sorted({ln.split()[0].split("(")[0] for ln in open(f, encoding="utf-8", errors="ignore") if ln.strip()})
+    pool = [w for w in _DICT if w[:1] == word[:1]] or _DICT
+    m = difflib.get_close_matches(word, pool, n=1, cutoff=0.3)
+    if not m:
+        raise RuntimeError("unknown word with no stand-in: " + word)
+    print(f"stand-in for '{word}': '{m[0]}'", file=sys.stderr)
+    return m[0]
+
+
 def sphinx(wav16, words):
     from pocketsphinx import Decoder
     d = Decoder(lm=None)
-    known = [w for w in words if d.lookup_word(w)]
-    if len(known) != len(words):
-        raise RuntimeError("unknown words: " + ", ".join(sorted(set(words) - set(known))))
+    words = [w if d.lookup_word(w) else stand_in(w) for w in words]
     d.set_align_text(" ".join(words))
     w = wave.open(wav16, "rb"); data = w.readframes(w.getnframes())
     d.start_utt(); d.process_raw(data, full_utt=True); d.end_utt()
