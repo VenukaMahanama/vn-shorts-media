@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VN Uploader · TikTok connect</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#222}
+input,button{font:inherit;padding:10px;width:100%;box-sizing:border-box;margin:6px 0}button{background:#111;color:#fff;border:0;border-radius:8px}
+#code{word-break:break-all;background:#f3f3f3;padding:12px;border-radius:8px}</style></head>
+<body>
+<h1>VN Uploader · TikTok</h1>
+<div id="start">
+  <p><b>Step 1.</b> Paste your TikTok app's <b>Client key</b> (not the secret) and press Connect.</p>
+  <input id="ck" placeholder="Client key" autocomplete="off">
+  <button onclick="go()">Connect TikTok</button>
+</div>
+<div id="done" style="display:none">
+  <p><b>Step 2.</b> Copy this code. In GitHub, open <b>Actions → Connect TikTok → Run workflow</b>, paste it into
+  "code", then Run. The code works once, for about 10 minutes.</p>
+  <p id="code"></p>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent);this.textContent='Copied'">Copy code</button>
+</div>
+<p id="err" style="color:#b00"></p>
+<script>
+const REDIRECT = location.origin + location.pathname;
+function go(){
+  const ck = document.getElementById('ck').value.trim(); if(!ck) return;
+  const state = Math.random().toString(36).slice(2);
+  try { sessionStorage.setItem('tt_state', state); } catch(e) {}
+  location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({
+    client_key: ck, scope: 'user.info.basic,video.upload', response_type: 'code', redirect_uri: REDIRECT, state }).toString();
+}
+const q = new URLSearchParams(location.search);
+if (q.get('error')) document.getElementById('err').textContent = 'TikTok said: ' + q.get('error') + ' ' + (q.get('error_description')||'');
+if (q.get('code')) {
+  let ok = true; try { const s = sessionStorage.getItem('tt_state'); ok = !s || s === q.get('state'); } catch(e) {}
+  if (!ok) document.getElementById('err').textContent = 'Warning: the state did not match; start again from Step 1.';
+  document.getElementById('start').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  document.getElementById('code').textContent = q.get('code');
+  history.replaceState(null, '', location.pathname);
+}
+</script>
+</body></html>
