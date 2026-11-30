@@ -95,7 +95,7 @@ For every state file whose stage is not `scheduled` or `skipped`:
 - If the reply asks for changes: if it's small (a caption, colour, timing, a title), fix it, re-render, increment `video_rev`, and reply in the thread with the new link. If it's a new script, go back to `script_sent`.
 - If there's no APPROVE by the 22:00 check: `skipped`, with a notice email.
 
-Buffer's free plan holds 10 scheduled posts, and each day uses 3. If `create_post` fails on the limit, email the owner and stop. Never delete their posts to make room.
+Buffer's free plan holds 10 scheduled posts, and each day uses 3. Buffer also allows at most 2 YouTube posts per calendar day (posted plus scheduled); if YouTube refuses for that reason, schedule TikTok and Facebook anyway and email the owner. Never move or delete the owner's other posts to make room. If `create_post` fails on the limit, email the owner and stop. Never delete their posts to make room.
 
 ## 3. Report
 End every run with a short summary of what changed, by day and stage. If nothing was due, say so in one line. Don't send an email when nothing happened.

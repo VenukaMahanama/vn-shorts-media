@@ -1,20 +1,25 @@
 {
  "date": "2026-11-30",
  "publish_at": "2026-11-30T23:30:00+05:30",
- "stage": "video_sent",
+ "stage": "scheduled",
  "slug": "the-cave-saved-by-closing-its-door",
  "title": "The Cave Saved by Closing Its Door",
  "script_rev": 1,
  "script_thread_id": "1a22a77386bfcbda",
  "video_thread_id": "1a22ae549315cc1c",
  "video_rev": 1,
- "buffer_post_ids": [],
+ "buffer_post_ids": [
+  "6b0d363715035160ec16e229",
+  "6b0d3624e88bd9210b36a1a6",
+  "6b0d36255f81e331a9900653"
+ ],
  "history": [
   "2026-11-30T08:55 script_sent",
   "2026-11-30T10:02 script_approved (APPROVED reply in thread)",
   "2026-11-30T10:04 working",
   "2026-11-30T10:50 video_sent (Charon, 65.3 s, -14 LUFS)",
-  "2026-11-30T13:50 publish_at moved to 23:30 same day (owner's request)"
+  "2026-11-30T13:50 publish_at moved to 23:30 same day (owner's request)",
+  "2026-11-30T14:09 scheduled for 23:30 on YouTube, TikTok, Facebook (owner approved in the Claude chat)"
  ],
  "voice": "Charon",
  "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-11-30_the-cave-saved-by-closing-its-door.mp4"
