@@ -2,7 +2,7 @@
  "date": "2026-12-01",
  "slot": 1,
  "publish_at": "2026-12-01T18:30:00+05:30",
- "stage": "working",
+ "stage": "video_ready",
  "slug": "the-eiffel-tower-saved-by-radio",
  "title": "The Tower Saved by a Radio Signal",
  "script_rev": 1,
@@ -13,7 +13,10 @@
  "history": [
   "2026-12-01T08:50 script_sent",
   "2026-12-01T10:04 script_approved (Approved reply in thread, both slots)",
-  "2026-12-01T10:04 working"
+  "2026-12-01T10:04 working",
+  "2026-12-01T10:39 video_ready (Orus, 59.1 s, -14 LUFS)"
  ],
- "working_since": "2026-12-01T10:04:51+05:30"
+ "voice": "Orus",
+ "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-01_1_the-eiffel-tower-saved-by-radio.mp4",
+ "poster_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-01_1_the-eiffel-tower-saved-by-radio.jpg"
 }
