@@ -2,7 +2,7 @@
  "date": "2026-12-01",
  "slot": 2,
  "publish_at": "2026-12-01T23:30:00+05:30",
- "stage": "script_approved",
+ "stage": "working",
  "slug": "the-cure-that-sat-on-a-shelf",
  "title": "The Cure That Sat on a Shelf",
  "script_rev": 1,
@@ -12,6 +12,8 @@
  "buffer_post_ids": [],
  "history": [
   "2026-12-01T08:50 script_sent",
-  "2026-12-01T10:04 script_approved (Approved reply in thread, both slots)"
- ]
+  "2026-12-01T10:04 script_approved (Approved reply in thread, both slots)",
+  "2026-12-01T11:06 working"
+ ],
+ "working_since": "2026-12-01T11:06:00+05:30"
 }
