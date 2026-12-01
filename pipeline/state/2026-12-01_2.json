@@ -13,7 +13,9 @@
  "history": [
   "2026-12-01T08:50 script_sent",
   "2026-12-01T10:04 script_approved (Approved reply in thread, both slots)",
-  "2026-12-01T11:06 working"
+  "2026-12-01T11:06 working",
+  "2026-12-01T11:12 voice Iapetus (50.97 s), alignment pocketsphinx, film source; rendering"
  ],
- "working_since": "2026-12-01T11:06:00+05:30"
+ "working_since": "2026-12-01T11:06:00+05:30",
+ "voice": "Iapetus"
 }
