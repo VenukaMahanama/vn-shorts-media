@@ -2,22 +2,28 @@
  "date": "2026-12-01",
  "slot": 1,
  "publish_at": "2026-12-01T18:30:00+05:30",
- "stage": "video_sent",
+ "stage": "scheduled",
  "slug": "the-eiffel-tower-saved-by-radio",
  "title": "The Tower Saved by a Radio Signal",
  "script_rev": 1,
  "script_thread_id": "1a22f9e36261dd33",
  "video_thread_id": "1a2303c8d010f293",
  "video_rev": 1,
- "buffer_post_ids": [],
+ "buffer_post_ids": [
+  "6b0e7c260da1630b29d600d1",
+  "6b0e7c270da1630b29d600fe",
+  "6b0e7c2748bc0a8b6ef0a29b"
+ ],
  "history": [
   "2026-12-01T08:50 script_sent",
   "2026-12-01T10:04 script_approved (Approved reply in thread, both slots)",
   "2026-12-01T10:04 working",
   "2026-12-01T10:39 video_ready (Orus, 59.1 s, -14 LUFS)",
-  "2026-12-01T11:47 video_sent (both videos in one email)"
+  "2026-12-01T11:47 video_sent (both videos in one email)",
+  "2026-12-01T13:20 scheduled for 18:30 on YouTube, TikTok, Facebook (owner approved in the Claude chat)"
  ],
  "voice": "Orus",
  "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-01_1_the-eiffel-tower-saved-by-radio.mp4",
- "poster_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-01_1_the-eiffel-tower-saved-by-radio.jpg"
+ "poster_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-01_1_the-eiffel-tower-saved-by-radio.jpg",
+ "video_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/videos/2026-12-01_1_the-eiffel-tower-saved-by-radio.mp4"
 }
