@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-01",
+ "slot": 1,
+ "publish_at": "2026-12-01T18:30:00+05:30",
+ "stage": "script_sent",
+ "slug": "the-eiffel-tower-saved-by-radio",
+ "title": "The Tower Saved by a Radio Signal",
+ "script_rev": 1,
+ "script_thread_id": "1a22f9e36261dd33",
+ "video_thread_id": "",
+ "video_rev": 1,
+ "buffer_post_ids": [],
+ "history": [
+  "2026-12-01T08:50 script_sent"
+ ]
+}
