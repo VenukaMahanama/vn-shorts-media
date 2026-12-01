@@ -58,8 +58,9 @@ Each slot's files live in `pipeline/days/D_<slot>/` (script.json, sources.md, tr
 1. If `state/D_1.json` or `state/D_2.json` already exists, do nothing.
 2. Pick **two different topics**, one per slot. The format is **"history's lucky accidents and near-failures"**: famous places, inventions or events that almost failed, or were saved by accident. It needs a twist that holds up to checking. Avoid every slug already in `pipeline/topics_done.txt`. Avoid contested politics, tragedies told for shock, and living people.
 3. Research with web search. You need at least 2 independent reputable sources for every date and number. Save them to `days/D_<slot>/sources.md`.
-4. For each slot, write `days/D_<slot>/script.json` in the Pisa film's shape, about 125–140 spoken words (45–55 s):
+4. For each slot, write `days/D_<slot>/script.json` in the Pisa film's shape, about **70–80 spoken words (28–32 s of voice, about 30 s in total)**. Owner's rule since 2026-12-01: videos are about 30 seconds, never a minute:
    - The hook is in the first sentence, then setup, stakes, twist, payoff.
+   - Keep it tight: one twist, no side facts. 8–12 caption chunks, at most 2 dates or numbers per video.
    - Chunks are caption-sized: 3–8 words each, cut at natural pauses.
    - Each chunk has `say` (what the voice reads: years and numbers spelled out, e.g. "eleven seventy-three") and `show` (the caption: digits, e.g. "1173,").
    - Also set `title` (40 characters or less), `hook`, `topic`, `style`: "lowpoly-island".
@@ -84,7 +85,7 @@ For every state file whose stage is not `scheduled` or `skipped`. Handle slot 1 
 3. Film: use the `lemo-opuscar` skill with the Low-poly Isometric Island style (STYLE.md is fixed), size **1080×1920**, 24 fps.
    - **Start from `pipeline/example-film/`**, the Pisa Reel's working code: renderer, post, sea, hex tiles, drop/pop/rise curves, subtitle HUD, date tiles and the title end card. Copy it to `days/D_<slot>/film/` and rebuild the world and the shot list for the new story. Keep the engine; never reuse Pisa's story or props.
    - Write a short TREATMENT.md first. Every key visual lands on a spoken word, taken from `words.json`.
-   - The film is **voice only: no music, no sound effects**. The film length is the voice length plus about 1.8 s for the end title.
+   - The film is **voice only: no music, no sound effects**. The film length is the voice length plus about 1.8 s for the end title (about 30 s in total). Fewer, punchier shots: 4–6 beats, with a new visual every 3–5 s.
    - Captions come from `cues.json` (Quicksand 600, white with a soft shadow, lower 18% of the frame). The end title rises letter by letter and holds 2.5 s or more.
 4. Check frames: render 10–12 stills with `still.mjs --size 1080x1920`, look at the contact sheet, and fix anything unreadable, empty or covered before the full render.
 5. Render: run `video.mjs --size 1080x1920 --workers 2` **in the background** (it takes about 25 minutes on 2 CPUs) and poll it.
