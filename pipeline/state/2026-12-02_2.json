@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-02",
+ "slot": 2,
+ "publish_at": "2026-12-02T23:30:00+05:30",
+ "stage": "script_approved",
+ "slug": "the-microwave-found-by-a-melted-candy-bar",
+ "title": "The Candy Bar That Invented a Microwave",
+ "script_rev": 1,
+ "script_thread_id": null,
+ "video_thread_id": null,
+ "video_rev": 1,
+ "buffer_post_ids": [],
+ "history": [
+  "2026-12-02T16:40 script_sent (shown in Claude chat; Gmail disconnected)",
+  "2026-12-02T16:40 script_approved (owner approved both in the Claude chat)"
+ ]
+}
