@@ -2,7 +2,7 @@
  "date": "2026-12-02",
  "slot": 1,
  "publish_at": "2026-12-02T18:30:00+05:30",
- "stage": "working",
+ "stage": "video_ready",
  "slug": "the-statue-saved-by-pocket-change",
  "title": "Liberty Almost Had Nowhere to Stand",
  "script_rev": 1,
@@ -13,7 +13,10 @@
  "history": [
   "2026-12-02T16:40 script_sent (shown in Claude chat; Gmail disconnected)",
   "2026-12-02T16:40 script_approved (owner approved both in the Claude chat)",
-  "2026-12-02T16:40 working"
+  "2026-12-02T16:40 working",
+  "2026-12-02T16:59 video_ready (Despina, 32.8 s, -14 LUFS)"
  ],
- "working_since": "2026-12-02T16:40:00+05:30"
+ "voice": "Despina",
+ "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-02_1_the-statue-saved-by-pocket-change.mp4",
+ "poster_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-02_1_the-statue-saved-by-pocket-change.jpg"
 }
