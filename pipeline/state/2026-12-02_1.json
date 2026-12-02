@@ -2,22 +2,28 @@
  "date": "2026-12-02",
  "slot": 1,
  "publish_at": "2026-12-02T18:30:00+05:30",
- "stage": "skipped",
+ "stage": "scheduled",
  "slug": "the-statue-saved-by-pocket-change",
  "title": "Liberty Almost Had Nowhere to Stand",
  "script_rev": 1,
  "script_thread_id": null,
  "video_thread_id": null,
  "video_rev": 1,
- "buffer_post_ids": [],
+ "buffer_post_ids": [
+  "6b10120b7845feda12b05c22",
+  "6b10120c9da2e7e440e6d9a9",
+  "6b10120ce7740a867be78dfb"
+ ],
  "history": [
   "2026-12-02T16:40 script_sent (shown in Claude chat; Gmail disconnected)",
   "2026-12-02T16:40 script_approved (owner approved both in the Claude chat)",
   "2026-12-02T16:40 working",
   "2026-12-02T16:59 video_ready (Despina, 32.8 s, -14 LUFS)",
-  "2026-12-02T18:05 skipped (no video approval by the 18:00 check; Gmail disconnected, video never emailed; owner notified by push)"
+  "2026-12-02T18:05 skipped (no video approval by the 18:00 check; Gmail disconnected, video never emailed; owner notified by push)",
+  "2026-12-02T18:12 scheduled for 18:30 on YouTube, TikTok, Facebook (owner approved in the Claude chat after the 18:00 skip; overrides skip)"
  ],
  "voice": "Despina",
  "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-02_1_the-statue-saved-by-pocket-change.mp4",
- "poster_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-02_1_the-statue-saved-by-pocket-change.jpg"
+ "poster_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-02_1_the-statue-saved-by-pocket-change.jpg",
+ "video_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/videos/2026-12-02_1_the-statue-saved-by-pocket-change.mp4"
 }
