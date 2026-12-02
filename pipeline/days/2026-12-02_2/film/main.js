@@ -6,7 +6,11 @@ import { makeSea } from './sea.js';
 
 const W = 1080, H = 1920, QS = new URLSearchParams(location.search);
 const SSAA = +(QS.get('ssaa') ?? 1);
-const DUR = 34.6;
+const DUR = 34.3;
+// Voice retake 2026-12-02 19:10 (same voice): the shot list keeps its original word-locked times;
+// WARP maps each new word onset (real time) to the original onset so every visual still lands on its word.
+const WARP = [[0.0, 0.0], [0.14, 0.24], [0.21, 0.32], [0.83, 0.89], [1.33, 1.42], [1.85, 1.93], [2.14, 2.21], [2.47, 2.47], [2.66, 2.57], [3.5, 3.26], [4.73, 4.23], [5.0, 4.48], [5.57, 5.08], [6.17, 5.64], [6.66, 6.26], [7.12, 6.76], [7.88, 7.54], [8.25, 7.87], [8.82, 8.3], [8.85, 8.36], [10.0, 9.54], [10.06, 9.6], [10.48, 10.01], [11.43, 11.02], [11.52, 11.16], [12.08, 11.69], [12.19, 11.79], [12.36, 11.99], [13.14, 12.69], [13.75, 13.04], [13.89, 13.18], [15.09, 14.44], [15.44, 14.87], [15.53, 14.97], [16.34, 15.98], [16.46, 16.1], [16.87, 16.51], [17.69, 17.35], [17.97, 17.62], [18.07, 17.7], [18.39, 18.07], [18.66, 18.22], [18.79, 18.35], [19.17, 18.75], [19.56, 19.24], [19.64, 19.31], [20.21, 19.81], [20.77, 20.33], [21.33, 20.89], [21.43, 20.98], [22.49, 22.3], [22.6, 22.4], [22.96, 22.8], [23.33, 23.26], [23.8, 23.77], [24.38, 24.47], [24.69, 24.84], [25.15, 25.33], [25.6, 25.81], [25.84, 26.07], [26.27, 26.52], [26.44, 26.82], [26.73, 27.21], [27.2, 27.65], [27.77, 28.05], [28.23, 28.52], [29.3, 29.92], [29.83, 30.62], [30.05, 30.69], [30.43, 31.16], [30.64, 31.52], [30.99, 31.83], [31.09, 31.9], [31.31, 32.02], [34.3, 34.6]];
+function warp(t) { let i = 0; while (i < WARP.length - 2 && t > WARP[i + 1][0]) i++; const [a0, b0] = WARP[i], [a1, b1] = WARP[i + 1]; return b0 + (b1 - b0) * clamp((t - a0) / (a1 - a0), -1, 2); }
 const DEG = Math.PI / 180, SQ3 = Math.sqrt(3);
 const CUES = await (await fetch('cues.json')).json();
 
@@ -305,14 +309,14 @@ const TILES = [
   { t0: T.seven, t1: 29.7, text: '750 LBS', size: 140 },
 ];
 let TXT = [];
-function hud(t) {
+function hud(t, tc) {
   g.clearRect(0, 0, W, H); TXT = [];
   if (QS.get('nohud')) return;
   const DY = 330;
   for (const d of TILES) if (t >= d.t0 && t < d.t1) { const y = d.y ?? DY; riseText(t, d.t0, d.text, y, d.size ?? 150, 10, 1 - ss(seg(t, d.t1 - .2, d.t1)), d.wl ?? true, .05); TXT.push({ id: 'tile', text: d.text, x0: 120, y0: y - (d.size ?? 150), x1: 960, y1: y + 20 }); }
-  const v = CUES.find(c => t >= c.t0 && t < c.t1);
+  const v = CUES.find(c => tc >= c.t0 && tc < c.t1);
   if (v) {
-    const al = ss(seg(t, v.t0, v.t0 + .12)) * (1 - ss(seg(t, v.t1 - .1, v.t1)));
+    const al = ss(seg(tc, v.t0, v.t0 + .12)) * (1 - ss(seg(tc, v.t1 - .1, v.t1)));
     g.save(); g.globalAlpha = al; g.font = `600 ${SUB_SIZE}px Quicksand`; g.textBaseline = 'middle'; g.textAlign = 'center';
     const lines = wrap(v.text, 900); const lh = SUB_SIZE * 1.22; const y0 = SUB_Y - (lines.length - 1) * lh / 2;
     hexIcon(W / 2, y0 - lh * .95, 20, iconTop(t));
@@ -328,7 +332,8 @@ function hud(t) {
 }
 
 // ════════ render ════════
-function render(t) {
+function render(tReal) {
+  const t = warp(tReal);
   const sk = skyAt(t);
   cam(t);
   const night = sk.night, amp = 1 + night * .3;
@@ -350,7 +355,7 @@ function render(t) {
   { const f = new THREE.Vector3(); camera.getWorldDirection(f); const fl = Math.hypot(f.x, f.z) || 1; sea.U.uFwd.value.set(f.x / fl, f.z / fl); sea.U.uTgt.value.set(CAM.tg[0], CAM.tg[2]); sea.U.uSpanF.value = CAM.fh / Math.tan(CAM.el * DEG) * .5; sea.U.uNight.value = night; }
   update(t);
   post.composer.render();
-  hud(t);
+  hud(t, tReal);
 }
 window.render = render; window.DUR = DUR; window.EV = []; window.TEXTS = () => TXT;
 await document.fonts.load('600 92px "Josefin Sans"'); await document.fonts.load('600 58px Quicksand'); await document.fonts.load('700 64px "Josefin Sans"');
