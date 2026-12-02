@@ -2,7 +2,7 @@
  "date": "2026-12-02",
  "slot": 2,
  "publish_at": "2026-12-02T23:30:00+05:30",
- "stage": "video_ready",
+ "stage": "skipped",
  "slug": "the-microwave-found-by-a-melted-candy-bar",
  "title": "The Candy Bar That Invented a Microwave",
  "script_rev": 1,
@@ -15,7 +15,8 @@
   "2026-12-02T16:40 script_approved (owner approved both in the Claude chat)",
   "2026-12-02T16:58 working",
   "2026-12-02T19:06 working (lock expired; resumed: voice retake with Algenib, render)",
-  "2026-12-02T19:24 video_ready (Algenib, 34.3 s, -14 LUFS; Gmail disconnected, owner notified by push)"
+  "2026-12-02T19:24 video_ready (Algenib, 34.3 s, -14 LUFS; Gmail disconnected, owner notified by push)",
+  "2026-12-02T22:05 skipped (no video approval by the 22:00 check; Gmail disconnected, video never emailed; owner notified by push)"
  ],
  "voice": "Algenib",
  "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-02_2_the-microwave-found-by-a-melted-candy-bar.mp4",
