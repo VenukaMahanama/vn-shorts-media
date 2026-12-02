@@ -13,8 +13,9 @@
  "history": [
   "2026-12-02T16:40 script_sent (shown in Claude chat; Gmail disconnected)",
   "2026-12-02T16:40 script_approved (owner approved both in the Claude chat)",
-  "2026-12-02T16:58 working"
+  "2026-12-02T16:58 working",
+  "2026-12-02T19:06 working (lock expired; resumed: voice retake with Algenib, render)"
  ],
- "working_since": "2026-12-02T16:58:00+05:30",
+ "working_since": "2026-12-02T19:06:00+05:30",
  "voice": "Algenib"
 }
