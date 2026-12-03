@@ -5,3 +5,5 @@ the-eiffel-tower-saved-by-radio
 the-cure-that-sat-on-a-shelf
 the-statue-saved-by-pocket-change
 the-microwave-found-by-a-melted-candy-bar
+the-key-found-in-a-crumbling-wall
+the-painting-made-famous-by-a-thief

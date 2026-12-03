@@ -1,0 +1,58 @@
+{
+ "title": "The Theft That Made Mona Lisa Famous",
+ "slug": "the-painting-made-famous-by-a-thief",
+ "topic": "Before August 1911 the Mona Lisa was little known outside French art circles. Louvre handyman Vincenzo Peruggia walked out with it; the theft made headlines worldwide, crowds queued to stare at the empty wall, and the painting stayed missing for about two years and four months until its recovery in Florence in December 1913. It came back as the world's most famous painting.",
+ "hook": "The Mona Lisa owes its fame to a thief.",
+ "film_style": "lowpoly-island",
+ "style": "Read this as a calm, curious history narrator for a short video: clear, warm, gently dramatic, steady pace",
+ "chunks": [
+  {
+   "say": "The Mona Lisa owes its fame",
+   "show": "The Mona Lisa owes its fame"
+  },
+  {
+   "say": "to a thief.",
+   "show": "to a thief."
+  },
+  {
+   "say": "In nineteen eleven, she was barely known",
+   "show": "In 1911, she was barely known"
+  },
+  {
+   "say": "outside the art world of Paris.",
+   "show": "outside the art world of Paris."
+  },
+  {
+   "say": "Then, one August morning, a former Louvre worker",
+   "show": "Then, one August morning, a former Louvre worker"
+  },
+  {
+   "say": "simply carried her out the door.",
+   "show": "simply carried her out the door."
+  },
+  {
+   "say": "The theft made headlines around the world.",
+   "show": "The theft made headlines around the world."
+  },
+  {
+   "say": "Crowds lined up just to stare",
+   "show": "Crowds lined up just to stare"
+  },
+  {
+   "say": "at the empty wall.",
+   "show": "at the empty wall."
+  },
+  {
+   "say": "For more than two years, she was gone.",
+   "show": "For more than two years, she was gone."
+  },
+  {
+   "say": "When she finally came home,",
+   "show": "When she finally came home,"
+  },
+  {
+   "say": "she was the most famous painting on Earth.",
+   "show": "she was the most famous painting on Earth."
+  }
+ ]
+}
