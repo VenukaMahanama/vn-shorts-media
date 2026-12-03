@@ -2,7 +2,7 @@
  "date": "2026-12-03",
  "slot": 1,
  "publish_at": "2026-12-03T18:30:00+05:30",
- "stage": "script_sent",
+ "stage": "skipped",
  "slug": "the-key-found-in-a-crumbling-wall",
  "title": "Egypt's Secret Was Hiding in a Wall",
  "script_rev": 1,
@@ -11,6 +11,7 @@
  "video_rev": 1,
  "buffer_post_ids": [],
  "history": [
-  "2026-12-03T08:50 script_sent"
+  "2026-12-03T08:50 script_sent",
+  "2026-12-03T18:04 skipped (no script approval by 18:00 check)"
  ]
 }
