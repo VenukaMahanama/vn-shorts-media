@@ -2,21 +2,27 @@
  "date": "2026-12-04",
  "slot": 2,
  "publish_at": "2026-12-04T23:30:00+05:30",
- "stage": "video_sent",
+ "stage": "scheduled",
  "slug": "the-army-found-by-a-well",
  "title": "The Army Found by a Thirsty Village",
  "script_rev": 1,
  "script_thread_id": "1a23f1028d343258",
  "video_thread_id": "1a23fa2d118f6475",
  "video_rev": 1,
- "buffer_post_ids": [],
+ "buffer_post_ids": [
+  "6b125f2d8bc82fb2c60dc2c2",
+  "6b125f2e16836f9ea147fd3f",
+  "6b125f2fd3e9383dde52d860"
+ ],
  "history": [
   "2026-12-04T08:58 script_sent",
   "2026-12-04T10:04 script_approved (Approved reply in thread, both slots)",
   "2026-12-04T11:05 working",
   "2026-12-04T11:27 voice Orus (31.69 s), alignment pocketsphinx, film source; rendered",
   "2026-12-04T11:28 video_ready (Orus, 33.7 s, -14 LUFS)",
-  "2026-12-04T11:31 video_sent (combined email)"
+  "2026-12-04T11:31 video_sent (combined email)",
+  "2026-12-04T12:06 scheduled for 23:30 on YouTube, TikTok, Facebook (APPROVED ALL reply in video thread)"
  ],
- "voice": "Orus"
+ "voice": "Orus",
+ "video_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/videos/2026-12-04_2_the-army-found-by-a-well.mp4"
 }
