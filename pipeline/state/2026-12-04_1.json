@@ -2,7 +2,7 @@
  "date": "2026-12-04",
  "slot": 1,
  "publish_at": "2026-12-04T18:30:00+05:30",
- "stage": "script_sent",
+ "stage": "working",
  "slug": "the-fastener-found-on-a-dog",
  "title": "A Pesky Weed Invented Velcro",
  "script_rev": 1,
@@ -11,6 +11,9 @@
  "video_rev": 1,
  "buffer_post_ids": [],
  "history": [
-  "2026-12-04T08:58 script_sent"
- ]
+  "2026-12-04T08:58 script_sent",
+  "2026-12-04T10:04 script_approved (Approved reply in thread, both slots)",
+  "2026-12-04T10:04 working"
+ ],
+ "working_since": "2026-12-04T10:04:27+05:30"
 }
