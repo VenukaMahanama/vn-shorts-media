@@ -2,7 +2,7 @@
  "date": "2026-12-04",
  "slot": 2,
  "publish_at": "2026-12-04T23:30:00+05:30",
- "stage": "working",
+ "stage": "video_ready",
  "slug": "the-army-found-by-a-well",
  "title": "The Army Found by a Thirsty Village",
  "script_rev": 1,
@@ -13,7 +13,9 @@
  "history": [
   "2026-12-04T08:58 script_sent",
   "2026-12-04T10:04 script_approved (Approved reply in thread, both slots)",
-  "2026-12-04T11:05 working"
+  "2026-12-04T11:05 working",
+  "2026-12-04T11:27 voice Orus (31.69 s), alignment pocketsphinx, film source; rendered",
+  "2026-12-04T11:28 video_ready (Orus, 33.7 s, -14 LUFS)"
  ],
- "working_since": "2026-12-04T11:05:00+05:30"
+ "voice": "Orus"
 }
