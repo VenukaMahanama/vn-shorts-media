@@ -7,3 +7,5 @@ the-statue-saved-by-pocket-change
 the-microwave-found-by-a-melted-candy-bar
 the-key-found-in-a-crumbling-wall
 the-painting-made-famous-by-a-thief
+the-fastener-found-on-a-dog
+the-army-found-by-a-well

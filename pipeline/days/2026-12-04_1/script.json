@@ -1,0 +1,58 @@
+{
+ "title": "A Pesky Weed Invented Velcro",
+ "slug": "the-fastener-found-on-a-dog",
+ "topic": "In 1941, Swiss engineer George de Mestral came back from a hunting walk in the Alps with burrs stuck to his clothes and his dog's fur. Under a microscope he saw each burr was covered in tiny hooks that caught on loops. He spent years copying the idea in fabric and patented the hook-and-loop fastener, Velcro, in 1955.",
+ "hook": "A weed stuck to a dog gave the world a new fastener.",
+ "film_style": "lowpoly-island",
+ "style": "Read this as a calm, curious history narrator for a short video: clear, warm, gently dramatic, steady pace",
+ "chunks": [
+  {
+   "say": "A weed stuck to a dog",
+   "show": "A weed stuck to a dog"
+  },
+  {
+   "say": "gave the world a new fastener.",
+   "show": "gave the world a new fastener."
+  },
+  {
+   "say": "In nineteen forty-one, a Swiss engineer",
+   "show": "In 1941, a Swiss engineer"
+  },
+  {
+   "say": "came home from a walk in the Alps.",
+   "show": "came home from a walk in the Alps."
+  },
+  {
+   "say": "Burrs were stuck all over his dog.",
+   "show": "Burrs were stuck all over his dog."
+  },
+  {
+   "say": "Instead of just pulling them off,",
+   "show": "Instead of just pulling them off,"
+  },
+  {
+   "say": "he looked at one under a microscope.",
+   "show": "he looked at one under a microscope."
+  },
+  {
+   "say": "It was covered in tiny hooks",
+   "show": "It was covered in tiny hooks"
+  },
+  {
+   "say": "that grabbed onto loops of fur.",
+   "show": "that grabbed onto loops of fur."
+  },
+  {
+   "say": "He spent years copying that trick in fabric.",
+   "show": "He spent years copying that trick in fabric."
+  },
+  {
+   "say": "In nineteen fifty-five, he patented Velcro.",
+   "show": "In 1955, he patented Velcro."
+  },
+  {
+   "say": "Hooks on one side, loops on the other.",
+   "show": "Hooks on one side, loops on the other."
+  }
+ ]
+}
