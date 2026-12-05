@@ -9,3 +9,5 @@ the-key-found-in-a-crumbling-wall
 the-painting-made-famous-by-a-thief
 the-fastener-found-on-a-dog
 the-army-found-by-a-well
+the-stone-found-in-a-fort-wall
+the-empty-can-that-made-teflon

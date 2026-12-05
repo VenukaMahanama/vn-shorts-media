@@ -1,0 +1,58 @@
+{
+ "title": "The Empty Can That Made Teflon",
+ "slug": "the-empty-can-that-made-teflon",
+ "topic": "On 6 April 1938, DuPont chemist Roy Plunkett, looking for a safer refrigerant gas, opened a cylinder of tetrafluoroethylene. No gas came out, yet the cylinder weighed the same. Cutting it open, he found a waxy white powder: the gas had polymerized into PTFE, a heat-resistant, inert, extremely slippery solid later sold as Teflon and used on nonstick pans.",
+ "hook": "A gas tank that seemed empty gave the world nonstick pans.",
+ "film_style": "lowpoly-island",
+ "style": "Read this as a calm, curious history narrator for a short video: clear, warm, gently dramatic, steady pace",
+ "chunks": [
+  {
+   "say": "A gas tank that seemed empty",
+   "show": "A gas tank that seemed empty"
+  },
+  {
+   "say": "gave the world nonstick pans.",
+   "show": "gave the world nonstick pans."
+  },
+  {
+   "say": "In nineteen thirty-eight, a chemist",
+   "show": "In 1938, a chemist"
+  },
+  {
+   "say": "was hunting for a safer fridge gas.",
+   "show": "was hunting for a safer fridge gas."
+  },
+  {
+   "say": "He opened a cylinder. Nothing came out.",
+   "show": "He opened a cylinder. Nothing came out."
+  },
+  {
+   "say": "But the tank weighed exactly the same.",
+   "show": "But the tank weighed exactly the same."
+  },
+  {
+   "say": "So he cut it open.",
+   "show": "So he cut it open."
+  },
+  {
+   "say": "Inside was a slippery white powder.",
+   "show": "Inside was a slippery white powder."
+  },
+  {
+   "say": "The gas had become a solid.",
+   "show": "The gas had become a solid."
+  },
+  {
+   "say": "Almost nothing would stick to it.",
+   "show": "Almost nothing would stick to it."
+  },
+  {
+   "say": "That failed experiment became Teflon,",
+   "show": "That failed experiment became Teflon,"
+  },
+  {
+   "say": "and now coats pans in our kitchens.",
+   "show": "and now coats pans in our kitchens."
+  }
+ ]
+}

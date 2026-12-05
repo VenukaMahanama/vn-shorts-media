@@ -1,0 +1,58 @@
+{
+ "title": "A Wall Hid the Rosetta Stone",
+ "slug": "the-stone-found-in-a-fort-wall",
+ "topic": "In July 1799, French soldiers in Egypt were tearing down an old wall to strengthen a fort near Rosetta (Rashid). In the rubble was a dark stone slab carrying one decree written three times: in Greek, demotic and hieroglyphs. Because the Greek could be read, it became the key that let Jean-Francois Champollion crack Egyptian hieroglyphs in 1822.",
+ "hook": "A crumbling wall hid the key to ancient Egypt's lost writing.",
+ "film_style": "lowpoly-island",
+ "style": "Read this as a calm, curious history narrator for a short video: clear, warm, gently dramatic, steady pace",
+ "chunks": [
+  {
+   "say": "A crumbling wall hid the key",
+   "show": "A crumbling wall hid the key"
+  },
+  {
+   "say": "to ancient Egypt's lost writing.",
+   "show": "to ancient Egypt's lost writing."
+  },
+  {
+   "say": "In seventeen ninety-nine, French soldiers",
+   "show": "In 1799, French soldiers"
+  },
+  {
+   "say": "were tearing down an old wall",
+   "show": "were tearing down an old wall"
+  },
+  {
+   "say": "to strengthen their fort in Egypt.",
+   "show": "to strengthen their fort in Egypt."
+  },
+  {
+   "say": "In the rubble lay a dark stone slab",
+   "show": "In the rubble lay a dark stone slab"
+  },
+  {
+   "say": "carved with one message, three times:",
+   "show": "carved with one message, three times:"
+  },
+  {
+   "say": "in Greek and two Egyptian scripts.",
+   "show": "in Greek and two Egyptian scripts."
+  },
+  {
+   "say": "Because scholars could read the Greek,",
+   "show": "Because scholars could read the Greek,"
+  },
+  {
+   "say": "in eighteen twenty-two, hieroglyphs were finally cracked.",
+   "show": "in 1822, hieroglyphs were finally cracked."
+  },
+  {
+   "say": "A pile of rubble gave back",
+   "show": "A pile of rubble gave back"
+  },
+  {
+   "say": "the lost voice of the pharaohs.",
+   "show": "the lost voice of the pharaohs."
+  }
+ ]
+}
