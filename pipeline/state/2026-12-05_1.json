@@ -11,6 +11,7 @@
  "video_rev": 1,
  "buffer_post_ids": [],
  "history": [
-  "2026-12-05T08:58 script_sent"
+  "2026-12-05T08:58 script_sent",
+  "2026-12-05T10:05 reply 'approv all' (03:20Z) does not start with APPROVE; asked owner to resend APPROVE ALL (msg 1a2447b7e6c06929); still script_sent"
  ]
 }
