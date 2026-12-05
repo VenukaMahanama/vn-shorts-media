@@ -2,12 +2,12 @@
  "date": "2026-12-05",
  "slot": 1,
  "publish_at": "2026-12-05T18:30:00+05:30",
- "stage": "video_ready",
+ "stage": "video_sent",
  "slug": "the-stone-found-in-a-fort-wall",
  "title": "A Wall Hid the Rosetta Stone",
  "script_rev": 1,
  "script_thread_id": "1a2443691d171ffe",
- "video_thread_id": "",
+ "video_thread_id": "1a245009359fa479",
  "video_rev": 1,
  "buffer_post_ids": [],
  "history": [
@@ -16,7 +16,8 @@
   "2026-12-05T11:08 'Approve All' reply (04:40Z, msg 1a244809e5781862) -> script_approved",
   "2026-12-05T11:08 working (voice+render)",
   "2026-12-05T11:10 voice Rasalgethi (33.13 s), alignment pocketsphinx, film source; rendered",
-  "2026-12-05T11:45 video_ready (Rasalgethi, 35.2 s, -14 LUFS)"
+  "2026-12-05T11:45 video_ready (Rasalgethi, 35.2 s, -14 LUFS)",
+  "2026-12-05T12:31 video_sent (both videos in one email, thread 1a245009359fa479)"
  ],
  "voice": "Rasalgethi",
  "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-05_1_the-stone-found-in-a-fort-wall.mp4"
