@@ -2,7 +2,7 @@
  "date": "2026-12-05",
  "slot": 1,
  "publish_at": "2026-12-05T18:30:00+05:30",
- "stage": "script_sent",
+ "stage": "working",
  "slug": "the-stone-found-in-a-fort-wall",
  "title": "A Wall Hid the Rosetta Stone",
  "script_rev": 1,
@@ -12,6 +12,9 @@
  "buffer_post_ids": [],
  "history": [
   "2026-12-05T08:58 script_sent",
-  "2026-12-05T10:05 reply 'approv all' (03:20Z) does not start with APPROVE; asked owner to resend APPROVE ALL (msg 1a2447b7e6c06929); still script_sent"
- ]
+  "2026-12-05T10:05 reply 'approv all' (03:20Z) does not start with APPROVE; asked owner to resend APPROVE ALL (msg 1a2447b7e6c06929); still script_sent",
+  "2026-12-05T11:08 'Approve All' reply (04:40Z, msg 1a244809e5781862) -> script_approved",
+  "2026-12-05T11:08 working (voice+render)"
+ ],
+ "working_since": "2026-12-05T11:08:00+05:30"
 }
