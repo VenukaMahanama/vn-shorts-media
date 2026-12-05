@@ -1,6 +1,6 @@
 # Voice only (user brief: no action sounds, no music). Gentle compression, padded to the picture's length.
 import numpy as np, soundfile as sf, soxr, os
-HERE = os.path.dirname(os.path.abspath(__file__)); DUR = 33.9; SR = 48000
+HERE = os.path.dirname(os.path.abspath(__file__)); DUR = 28.0; SR = 48000
 v, sr = sf.read(os.path.join(HERE, 'audio/vo.wav'), dtype='float32')
 if v.ndim > 1: v = v.mean(1)
 v = soxr.resample(v, sr, SR)

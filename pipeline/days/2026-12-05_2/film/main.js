@@ -6,20 +6,15 @@ import { makeSea } from './sea.js';
 
 const W = 1080, H = 1920, QS = new URLSearchParams(location.search);
 const SSAA = +(QS.get('ssaa') ?? 1);
-const DUR = 33.9;
+const DUR = 28.0;
 const DEG = Math.PI / 180, SQ3 = Math.sqrt(3);
 const CUES = await (await fetch('cues.json')).json();
 
 // word-locked times (../words.json)
 const T = {
-  gas: .38, tank: .83, seemed: 1.41, empty: 1.97, gave: 2.79, world: 3.19, nonstick: 3.72, pans: 4.47,
-  in: 5.82, nineteen: 5.98, chemist: 7.53, hunting: 8.18, safer: 8.85, fridge: 9.41, gas2: 9.86,
-  opened: 11.06, cylinder: 11.52, nothing: 12.64, out: 13.32, but: 14.23, weighed: 14.96, exactly: 15.38, same: 16.12,
-  so: 17.07, cut: 17.57, open: 17.92, inside: 18.97, slippery: 19.86, white: 20.57, powder: 21.01,
-  gas3: 22.15, become: 22.76, solid: 23.10, almost: 24.11, nothing2: 24.55, would: 25.04, stick: 25.20,
-  failed: 26.86, experiment: 27.34, became: 28.10, teflon: 28.52, now: 29.60, coats: 29.85, pans2: 30.21, kitchens: 30.94,
+  gas: 0.36, tank: 0.8, seemed: 1.34, empty: 1.85, gave: 2.58, world: 3.04, nonstick: 3.62, pans: 4.42, in: 5.63, nineteen: 5.74, chemist: 7.07, hunting: 7.68, safer: 8.37, fridge: 8.82, gas2: 9.15, opened: 10.17, cylinder: 10.53, nothing: 11.58, out: 12.3, but: 13.15, weighed: 13.78, exactly: 14.19, same: 14.94, so: 15.87, cut: 16.34, open: 16.66, inside: 17.61, slippery: 18.46, white: 19.03, powder: 19.35, solid: 99, almost: 20.34, nothing2: 20.79, would: 21.3, stick: 21.48, failed: 23.01, experiment: 23.41, became: 24.17, teflon: 24.6, kitchens: 25.6,
 };
-const S1 = 5.7, S2 = 10.8, S3 = 17.0, S4 = 24.0, S5 = 29.4, TITLE = 31.3;
+const S1 = 5.52, S2 = 9.95, S3 = 15.8, S4 = 20.25, S5 = 25.35, TITLE = 25.5;
 
 // —— renderer / post ——
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
@@ -141,7 +136,7 @@ const egg = new THREE.Group();
 { const wht = M(new THREE.CylinderGeometry(.17, .19, .025, 10), mat('#fbfaf4')); egg.add(wht);
   const yk = M(new THREE.SphereGeometry(.07, 8, 6), mat('#f6b52e', { roughness: .4 })); yk.scale.y = .6; yk.position.set(.03, .03, 0); egg.add(yk); }
 island.add(egg);
-const DROPS = [['#c8342c', T.nothing2], ['#e5a92a', T.would], ['#6a3a22', T.stick], ['#c8342c', 26.0]].map(([c, t0], i) => { const m = M(new THREE.SphereGeometry(.07, 8, 6), mat(c, { roughness: .3 })); island.add(m); return { m, t0, a: CAZ + 1.4 + i * 1.7 }; });
+const DROPS = [['#c8342c', T.nothing2], ['#e5a92a', T.would], ['#6a3a22', T.stick], ['#c8342c', 22.2]].map(([c, t0], i) => { const m = M(new THREE.SphereGeometry(.07, 8, 6), mat(c, { roughness: .3 })); island.add(m); return { m, t0, a: CAZ + 1.4 + i * 1.7 }; });
 // —— chemist (built facing +z) ——
 const PS = 1.65;
 function makePerson(coatC, kind) {
@@ -206,16 +201,16 @@ function skyAt(t) { let i = 0; while (i < SK.length - 2 && t > SK[i + 1].t) i++;
 // ════════ camera ════════
 const HOOK = mid(CY, PAN), MED = mid(CY, CH, FR), CD = mid(CY, CY, DL, CH), CUTV = mid(CY, SPILL), PH = mid(PAN, HS);
 function shot(t) {
-  if (t < S1) { const u = seg(t, 0, S1), p = eio(seg(t, 3.4, 4.2)); const tg = mid(CY, CY, CY, PAN); return { tg: [lerp(tg[0], HOOK[0], p), BASE_H + .55 - p * .1, lerp(tg[1], HOOK[1], p)], az: lerp(28, 40, u), el: lerp(18, 20, u), fh: lerp(lerp(3.2, 2.9, u), 3.5, p), hzA: .03, hzB: .3 }; }
-  if (t < S2) { const u = eio(seg(t, S1, 7.3)), m = eio(seg(t, 7.0, 8.0));
+  if (t < S1) { const u = seg(t, 0, S1), p = eio(seg(t, 3.27, 4.13)); const tg = mid(CY, CY, CY, PAN); return { tg: [lerp(tg[0], HOOK[0], p), BASE_H + .55 - p * .1, lerp(tg[1], HOOK[1], p)], az: lerp(28, 40, u), el: lerp(18, 20, u), fh: lerp(lerp(3.2, 2.9, u), 3.5, p), hzA: .03, hzB: .3 }; }
+  if (t < S2) { const u = eio(seg(t, S1, 6.9)), m = eio(seg(t, 6.67, 7.5));
     return { tg: [lerp(0, MED[0], u), lerp(1.0, BASE_H + .6, u), lerp(0, MED[1], u)], az: lerp(30, 40, seg(t, S1, S2)), el: lerp(36, 22, u), fh: lerp(lerp(17, 9, u), 5.6, m), hzA: .05, hzB: .4 }; }
-  if (t < S3) { const u = seg(t, S2, S3), p = eio(seg(t, 14.6, 15.2));
-    return { tg: [lerp(CY[0], CD[0], p), BASE_H + .75 - p * .1, lerp(CY[1], CD[1], p)], az: lerp(30, 38, u), el: lerp(16, 14, u), fh: lerp(lerp(3.4, 2.9, eio(seg(t, S2, 14.0))), 3.3, p), hzA: .03, hzB: .3 }; }
-  if (t < S4) { const u = seg(t, S3, S4), p = eio(seg(t, 18.6, 19.4));
-    return { tg: [lerp(CY[0], CUTV[0], p), BASE_H + lerp(.65, .4, p), lerp(CY[1], CUTV[1], p)], az: lerp(28, 40, u), el: lerp(18, 26, p), fh: lerp(3.3, lerp(2.9, 2.6, seg(t, 19.4, S4)), p), hzA: .03, hzB: .3 }; }
-  if (t < S5) { const u = seg(t, S4, S5), p = eio(seg(t, S4, 24.5));
+  if (t < S3) { const u = seg(t, S2, S3), p = eio(seg(t, 13.5, 14.0));
+    return { tg: [lerp(CY[0], CD[0], p), BASE_H + .75 - p * .1, lerp(CY[1], CD[1], p)], az: lerp(30, 38, u), el: lerp(16, 14, u), fh: lerp(lerp(3.4, 2.9, eio(seg(t, S2, 12.94))), 3.3, p), hzA: .03, hzB: .3 }; }
+  if (t < S4) { const u = seg(t, S3, S4), p = eio(seg(t, 17.28, 17.98));
+    return { tg: [lerp(CY[0], CUTV[0], p), BASE_H + lerp(.65, .4, p), lerp(CY[1], CUTV[1], p)], az: lerp(28, 40, u), el: lerp(18, 26, p), fh: lerp(3.3, lerp(2.9, 2.6, seg(t, 17.98, S4)), p), hzA: .03, hzB: .3 }; }
+  if (t < S5) { const u = seg(t, S4, S5), p = eio(seg(t, S4, 20.7));
     return { tg: [lerp(CUTV[0], PAN[0], p), BASE_H + .25, lerp(CUTV[1], PAN[1], p)], az: lerp(30, 40, u), el: lerp(30, 34, u), fh: lerp(lerp(2.8, 2.4, u), 2.4, p), hzA: .03, hzB: .3 }; }
-  { const u = seg(t, S5, DUR), p = eio(seg(t, S5, 31.4)); return { tg: [lerp(PAN[0], PH[0], p), BASE_H + lerp(.25, .6, p), lerp(PAN[1], PH[1], p)], az: lerp(36, 48, u), el: lerp(32, 28, p), fh: lerp(2.6, 7.6, p), hzA: .05, hzB: .45 }; }
+  { const u = seg(t, S5, DUR), p = eio(seg(t, S5, 27.0)); return { tg: [lerp(PAN[0], PH[0], p), BASE_H + lerp(.25, .6, p), lerp(PAN[1], PH[1], p)], az: lerp(36, 48, u), el: lerp(32, 28, p), fh: lerp(2.6, 7.6, p), hzA: .05, hzB: .45 }; }
 }
 let CAM = {};
 function cam(t) {
@@ -244,8 +239,8 @@ function update(t) {
   // valve turns on "opened"
   valve.rotation.y = -eio(seg(t, T.opened - .05, T.opened + .7)) * TAU * .75 * (hook ? 0 : 1);
   // question mark: hook on "empty", body on "nothing"
-  { const tq = hook ? T.empty : T.nothing; const on = hook ? (t > tq && t < 3.5) : (t > tq && t < 14.15);
-    qMark.visible = on; if (on) { const s = popS(t, tq, 8, 15) * (hook ? 1 - ss(seg(t, 3.2, 3.5)) : 1 - ss(seg(t, 13.9, 14.15))); qMark.position.set(CY[0], BASE_H + .07 + CHT + .42 + Math.sin(t * 4) * .03, CY[1]); qMark.scale.setScalar(Math.max(.001, s) * .42); } }
+  { const tq = hook ? T.empty : T.nothing; const on = hook ? (t > tq && t < 3.38) : (t > tq && t < 13.08);
+    qMark.visible = on; if (on) { const s = popS(t, tq, 8, 15) * (hook ? 1 - ss(seg(t, 3.05, 3.38)) : 1 - ss(seg(t, 12.84, 13.08))); qMark.position.set(CY[0], BASE_H + .07 + CHT + .42 + Math.sin(t * 4) * .03, CY[1]); qMark.scale.setScalar(Math.max(.001, s) * .42); } }
   // cylinder cut on "cut": ring runs, top lifts and lands on its side
   { const r = seg(t, T.cut - .1, T.cut + .35); ring.visible = r > 0 && r < 1 && t > S3 - .1; ring.scale.setScalar(1 + .06 * Math.sin(r * Math.PI));
     ring.material.emissiveIntensity = 2.2 * Math.sin(r * Math.PI);
@@ -254,7 +249,7 @@ function update(t) {
     // top half: world-offset relative to cylG (cylG has no rotation)
     cylTop.position.set(tgt[0] * e, CUT + Math.sin(u * Math.PI) * .6 + (tgt[1] - CUT) * e, tgt[2] * e);
     cylTop.rotation.x = -e * Math.PI / 2;
-    powderTop.material.emissiveIntensity = t >= T.cut + .6 ? .4 + ss(seg(t, T.powder - .1, T.powder + .4)) * .9 * (1 - ss(seg(t, 23.6, S4))) : 0; }
+    powderTop.material.emissiveIntensity = t >= T.cut + .6 ? .4 + ss(seg(t, T.powder - .1, T.powder + .4)) * .9 * (1 - ss(seg(t, 20.0, S4))) : 0; }
   // flakes spill on "inside", glow on "powder", shimmer on "solid"
   FLK.forEach((f, i) => {
     const on = t > f.t0 && t < S5 + 1; f.m.visible = on; if (!on) return;
@@ -262,7 +257,7 @@ function update(t) {
     const src = [CY[0], BASE_H + .07 + CUT, CY[1]];
     f.m.position.set(lerp(src[0], f.rest[0], e), lerp(src[1], f.rest[1], u * u) + Math.sin(u * Math.PI) * .3, lerp(src[2], f.rest[2], e));
     f.m.rotation.set(f.h * 6 + e * 3, i, 0);
-    const g = ss(seg(t, T.powder - .1, T.powder + .4)) * (1 - ss(seg(t, 22.0, 22.4))) + (t > T.solid ? Math.exp(-(t - T.solid) * 2.5) * (1 + Math.sin(t * 14 + i)) * .5 : 0);
+    const g = ss(seg(t, T.powder - .1, T.powder + .4)) * (1 - ss(seg(t, 19.95, 20.2))) + (t > T.solid ? Math.exp(-(t - T.solid) * 2.5) * (1 + Math.sin(t * 14 + i)) * .5 : 0);
     f.m.material.emissiveIntensity = .25 + g * 1.0;
   });
   // dial pops on "weighed"; needle swings, holds, glows on "same"
@@ -272,7 +267,7 @@ function update(t) {
   // chemist: drops on "chemist", stays through the cut
   { const k = !hook && t < S4 ? dropK(t, T.chemist, .3, 3) : null; chem.g.visible = !!k;
     if (k) { chem.g.position.set(CH[0], BASE_H + k.y, CH[1]); chem.g.scale.set(k.sx, k.sy, k.sx); chem.g.lookAt(CY[0], chem.g.position.y, CY[1]);
-      const reach = ss(seg(t, T.opened - .3, T.opened)) * (1 - ss(seg(t, 12.0, 12.4))) + ss(seg(t, T.cut - .3, T.cut)) * (1 - ss(seg(t, T.open, T.open + .3)));
+      const reach = ss(seg(t, T.opened - .3, T.opened)) * (1 - ss(seg(t, 10.98, 11.36))) + ss(seg(t, T.cut - .3, T.cut)) * (1 - ss(seg(t, T.open, T.open + .3)));
       chem.piv.rotation.x = -(.3 + reach * 1.0 + (t > T.cut && t < T.open ? Math.sin(t * 30) * .2 : 0));
       const jump = t > T.inside ? Math.abs(Math.sin((t - T.inside) * 9)) * Math.exp(-(t - T.inside) * 4) * .18 : 0; chem.g.position.y += jump; } }
   // pan: hook pop on "nonstick"; returns for shot 5; coating glows on "Teflon"
@@ -327,14 +322,13 @@ function wrap(text, maxW) { const words = text.split(' '); const lines = []; let
 const iconTop = t => t < S1 ? '#5d7f6c' : t < S2 ? '#b7d488' : t < S3 ? '#7c8794' : t < S4 ? '#ffffff' : t < S5 ? '#bfe9ff' : '#ffd27a';
 const SUB_Y = H * .85, SUB_SIZE = 58;
 const TILES = [
-  { t0: T.nineteen, t1: 7.4, text: '1938', size: 170 },
-  { t0: T.safer, t1: 10.7, text: 'SAFER FRIDGE GAS', size: 84 },
-  { t0: T.nothing, t1: 14.1, text: 'NOTHING?', size: 140 },
-  { t0: T.weighed, t1: 16.95, text: 'SAME WEIGHT', size: 112 },
-  { t0: T.white, t1: 21.95, text: 'WHITE POWDER', size: 106 },
-  { t0: T.solid, t1: 23.95, text: 'NOW A SOLID', size: 112 },
-  { t0: T.stick, t1: 26.4, text: 'NONSTICK', size: 140 },
-  { t0: T.teflon, t1: 29.35, text: 'TEFLON', size: 160 },
+  { t0: T.nineteen, t1: 6.97, text: '1938', size: 170 },
+  { t0: T.safer, t1: 9.88, text: 'SAFER FRIDGE GAS', size: 84 },
+  { t0: T.nothing, t1: 13.03, text: 'NOTHING?', size: 140 },
+  { t0: T.weighed, t1: 15.75, text: 'SAME WEIGHT', size: 112 },
+  { t0: T.white, t1: 20.15, text: 'WHITE POWDER', size: 106 },
+  { t0: T.stick, t1: 22.6, text: 'NONSTICK', size: 140 },
+  { t0: T.teflon, t1: 25.3, text: 'TEFLON', size: 160 },
 ];
 let TXT = [];
 function hud(t, tc) {

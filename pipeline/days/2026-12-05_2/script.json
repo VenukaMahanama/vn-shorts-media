@@ -39,20 +39,12 @@
    "show": "Inside was a slippery white powder."
   },
   {
-   "say": "The gas had become a solid.",
-   "show": "The gas had become a solid."
-  },
-  {
    "say": "Almost nothing would stick to it.",
    "show": "Almost nothing would stick to it."
   },
   {
-   "say": "That failed experiment became Teflon,",
-   "show": "That failed experiment became Teflon,"
-  },
-  {
-   "say": "and now coats pans in our kitchens.",
-   "show": "and now coats pans in our kitchens."
+   "say": "That failed experiment became Teflon.",
+   "show": "That failed experiment became Teflon."
   }
  ]
 }

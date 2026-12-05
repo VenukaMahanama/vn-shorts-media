@@ -1,6 +1,6 @@
 # The Empty Can That Made Teflon — Treatment
 
-Low-poly Isometric Island · 1080×1920 (9:16) · 24 fps · 33.9 s (voice 31.89 s + end title) · English
+Low-poly Isometric Island · 1080×1920 (9:16) · 24 fps · 28.0 s (voice 25.89 s + end title) — rev 2, cut to meet the 30.0 s cap: dropped "The gas had become a solid." and "and now coats pans in our kitchens." · English
 Voice: Gemini TTS "Kore". **Voice only: no music, no sound effects.** Every arrival lands on a word onset from `../words.json`.
 
 ## Idea
@@ -21,3 +21,6 @@ Captions from `cues.json` (Quicksand 600, lower 15%). Tiles in Josefin Sans at t
 
 ## Sound
 Voice only, two-pass loudnorm to −14 LUFS.
+
+## Rev 2 timing (words.json rev 2)
+Shots: 1 0–5.52 · 2 5.52–9.95 · 3 9.95–15.8 · 4 15.8–20.25 · 5 20.25–25.35 · 6 25.35–28.0. Title rises at 25.5 and holds 2.5 s. "NOW A SOLID" tile removed; house pops at 25.6 during the pull-back.
