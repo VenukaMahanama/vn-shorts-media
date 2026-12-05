@@ -2,7 +2,7 @@
  "date": "2026-12-05",
  "slot": 1,
  "publish_at": "2026-12-05T18:30:00+05:30",
- "stage": "video_sent",
+ "stage": "skipped",
  "slug": "the-stone-found-in-a-fort-wall",
  "title": "A Wall Hid the Rosetta Stone",
  "script_rev": 1,
@@ -18,7 +18,8 @@
   "2026-12-05T11:10 voice Rasalgethi (33.13 s), alignment pocketsphinx, film source; rendered",
   "2026-12-05T11:45 video_ready (Rasalgethi, 35.2 s, -14 LUFS)",
   "2026-12-05T12:31 video_sent (both videos in one email, thread 1a245009359fa479)",
-  "2026-12-05T17:05 check: Gmail connector needs re-auth, could not read replies; video is 35.2 s, over the 30.0 s hard cap, so it must not be scheduled as-is; still video_sent"
+  "2026-12-05T17:05 check: Gmail connector needs re-auth, could not read replies; video is 35.2 s, over the 30.0 s hard cap, so it must not be scheduled as-is; still video_sent",
+  "2026-12-05T18:04 18:00 check: no APPROVE in video thread by deadline (and video is 35.2 s, over cap) -> skipped; notice emailed (msg 1a24632f4b64acc7)"
  ],
  "voice": "Rasalgethi",
  "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-05_1_the-stone-found-in-a-fort-wall.mp4"
