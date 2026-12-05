@@ -17,7 +17,8 @@
   "2026-12-05T12:06 working (voice+render)",
   "2026-12-05T12:10 voice Kore (31.89 s), alignment pocketsphinx, film source",
   "2026-12-05T12:29 video_ready (Kore, 33.9 s, -14 LUFS)",
-  "2026-12-05T12:31 video_sent (both videos in one email, thread 1a245009359fa479)"
+  "2026-12-05T12:31 video_sent (both videos in one email, thread 1a245009359fa479)",
+  "2026-12-05T17:05 check: Gmail connector needs re-auth, could not read replies; video is 33.9 s, over the 30.0 s hard cap, so it must not be scheduled as-is; still video_sent"
  ],
  "voice": "Kore",
  "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-05_2_the-empty-can-that-made-teflon.mp4"
