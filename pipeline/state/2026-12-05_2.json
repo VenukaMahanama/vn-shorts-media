@@ -2,7 +2,7 @@
  "date": "2026-12-05",
  "slot": 2,
  "publish_at": "2026-12-05T23:30:00+05:30",
- "stage": "working",
+ "stage": "video_ready",
  "slug": "the-empty-can-that-made-teflon",
  "title": "The Empty Can That Made Teflon",
  "script_rev": 1,
@@ -14,7 +14,10 @@
   "2026-12-05T08:58 script_sent",
   "2026-12-05T10:05 reply 'approv all' (03:20Z) does not start with APPROVE; asked owner to resend APPROVE ALL (msg 1a2447b7e6c06929); still script_sent",
   "2026-12-05T11:08 'Approve All' reply (04:40Z, msg 1a244809e5781862) -> script_approved",
-  "2026-12-05T12:06 working (voice+render)"
+  "2026-12-05T12:06 working (voice+render)",
+  "2026-12-05T12:10 voice Kore (31.89 s), alignment pocketsphinx, film source",
+  "2026-12-05T12:55 video_ready (Kore, 33.9 s, -14 LUFS)"
  ],
- "working_since": "2026-12-05T12:06:00+05:30"
+ "voice": "Kore",
+ "review_url": "https://raw.githubusercontent.com/venukafor2d281126-create/vn-shorts-media/main/review/2026-12-05_2_the-empty-can-that-made-teflon.mp4"
 }
