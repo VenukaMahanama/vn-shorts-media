@@ -1,0 +1,8 @@
+# Sources: The Green Glow That Won the First Nobel Prize
+
+- 8 November 1895, Würzburg; tube covered in black cardboard, room darkened, barium platinocyanide screen glowed nearby: APS News, https://www.aps.org/apsnews/2001/11/1895-roentgens-discovery-xrays ; DPMA (German Patent Office), https://www.dpma.de/english/our_office/publications/milestones/inventionsthatmadehistory/roentgensx-rays/ ; History of Information, https://www.historyofinformation.com/detail.php?id=550
+- Named "X" because the nature of the rays was unknown: PBS NewsHour, https://www.pbs.org/newshour/health/i-have-seen-my-death-how-the-world-discovered-the-x-ray ; Victorian Web, https://victorianweb.org/technology/xrays.html
+- 22 December 1895 X-ray of Anna Bertha's hand showing bones and wedding ring; "I have seen my death" (reported): PBS NewsHour (above); Google Arts & Culture / Science Museum, https://artsandculture.google.com/story/RgXh0nOF2Cu-Iw ; Siemens Healthineers MedMuseum, https://www.medmuseum.siemens-healthineers.com/en/stories-from-the-museum/roentgen-gone-mad
+- No patent: DPMA, https://www.dpma.de/en/explore/milestones/inventions-that-made-history/roentgens-x-rays ; EBSCO Research Starters, https://www.ebsco.com/research-starters/history/rontgen-discovers-x-rays
+- First Nobel Prize in Physics, 1901: Britannica, https://www.britannica.com/biography/Wilhelm-Rontgen ; University of Würzburg, https://www.uni-wuerzburg.de/en/uniarchiv/personalities/eminent-scholars/wilhelm-conrad-roentgen
+- Cautious wording: "reportedly" for the quote (it is a family account); "nearby" for the screen (distances differ between accounts); exposure time left out (sources say 5 or 15 minutes).

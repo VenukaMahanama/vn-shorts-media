@@ -28,6 +28,7 @@ ZK="<zach-d-films skill base directory>/kit"     # shown when the skill is loade
 [ -d "$ZK/node_modules/three" ] || bash "$ZK/setup.sh" || true   # the Chromium download error at the end is expected
 ```
 Start this in the background and research while it installs. Commit as `Claude <noreply@anthropic.com>` and push with `git -c push.negotiate=true push` after each stage. If `pipeline/long/<D>/state.json` already says `scheduled` or `drafts`, today is done: stop.
+If `pipeline/long/<D>/script.json` and `sources.md` already exist (written ahead at the owner's request, e.g. 2026-12-11), use them unchanged: skip steps 1–3 (topic, niche and slug are already in `state.json` and `topics_done.txt`) and go straight to step 4.
 
 Day folder: `pipeline/long/<D>/` holds `script.json`, `sources.md`, `words.json`, `cues.json`, `state.json`, `film/` and the final MP4 under `videos/long/`. Do not commit WAVs, stills, `node_modules` or intermediate renders (`film/.gitignore` covers them).
 
