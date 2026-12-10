@@ -2,7 +2,7 @@
  "date": "2026-12-10",
  "format": "16:9",
  "publish_at": "2026-12-10T23:30:00+05:30",
- "stage": "qa_passed",
+ "stage": "drafts",
  "slug": "the-goat-that-found-the-dead-sea-scrolls",
  "title": "The Lost Goat That Found the Dead Sea Scrolls",
  "niche": "archaeology / lucky discoveries (history's lucky accidents)",
@@ -11,12 +11,19 @@
  "voice_s": 50.41,
  "alignment": "pocketsphinx",
  "film_s": 56.0,
- "buffer_post_ids": [],
+ "buffer_post_ids": {
+  "youtube": "6b1aa6c138deec51eebbdd5a",
+  "tiktok": "6b1aa6c2b133c83aa513dd4a",
+  "facebook": "6b1aa6c2979f78c6cbbf426f"
+ },
  "history": [
   "2026-12-10T18:20 run started by hand after LONGFORM.md was missing; LONGFORM.md and the 16:9 engine created this run",
   "2026-12-10T18:25 script, voice (Orus, 50.4 s), alignment pocketsphinx, film source; rendering",
-  "2026-12-10T18:50 render done, QA pass; 23:30 slot already holds a Surtsey video created 17:28 by another run and YouTube is at 2 posts today, so Buffer posts saved as drafts"
+  "2026-12-10T18:50 render done, QA pass; 23:30 slot already holds a Surtsey video created 17:28 by another run and YouTube is at 2 posts today, so Buffer posts saved as drafts",
+  "2026-12-10T18:49 Buffer drafts created on YouTube (regularVideo), TikTok, Facebook; nothing scheduled"
  ],
  "qa": "pass: 1920x1080 24fps h264+aac, 56.0 s, -14.0 LUFS, no black frames, captions in sync, title readable",
- "video": "videos/long/2026-12-10_the-goat-that-found-the-dead-sea-scrolls.mp4"
+ "video": "videos/long/2026-12-10_the-goat-that-found-the-dead-sea-scrolls.mp4",
+ "buffer_asset_id": "6b1aa6b14d0f3bac0746e90e",
+ "buffer_status": "draft (dated 2026-12-11 23:30 as a suggestion, not scheduled)"
 }
