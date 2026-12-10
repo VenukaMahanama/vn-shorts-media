@@ -2,7 +2,7 @@
  "date": "2026-12-10",
  "format": "16:9",
  "publish_at": "2026-12-10T23:30:00+05:30",
- "stage": "rendering",
+ "stage": "qa_passed",
  "slug": "the-goat-that-found-the-dead-sea-scrolls",
  "title": "The Lost Goat That Found the Dead Sea Scrolls",
  "niche": "archaeology / lucky discoveries (history's lucky accidents)",
@@ -14,6 +14,9 @@
  "buffer_post_ids": [],
  "history": [
   "2026-12-10T18:20 run started by hand after LONGFORM.md was missing; LONGFORM.md and the 16:9 engine created this run",
-  "2026-12-10T18:25 script, voice (Orus, 50.4 s), alignment pocketsphinx, film source; rendering"
- ]
+  "2026-12-10T18:25 script, voice (Orus, 50.4 s), alignment pocketsphinx, film source; rendering",
+  "2026-12-10T18:50 render done, QA pass; 23:30 slot already holds a Surtsey video created 17:28 by another run and YouTube is at 2 posts today, so Buffer posts saved as drafts"
+ ],
+ "qa": "pass: 1920x1080 24fps h264+aac, 56.0 s, -14.0 LUFS, no black frames, captions in sync, title readable",
+ "video": "videos/long/2026-12-10_the-goat-that-found-the-dead-sea-scrolls.mp4"
 }
