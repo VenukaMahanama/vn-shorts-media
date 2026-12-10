@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-10",
+ "format": "16:9",
+ "publish_at": "2026-12-10T23:30:00+05:30",
+ "stage": "rendering",
+ "slug": "the-goat-that-found-the-dead-sea-scrolls",
+ "title": "The Lost Goat That Found the Dead Sea Scrolls",
+ "niche": "archaeology / lucky discoveries (history's lucky accidents)",
+ "why_trending": "Archaeology and ancient-mystery explainers are among the strongest history niches on YouTube/TikTok, and the Dead Sea Scrolls were in the news through 2026 (new dating study June 2026, Groningen research July 2026, a touring exhibit in April 2026).",
+ "voice": "Orus",
+ "voice_s": 50.41,
+ "alignment": "pocketsphinx",
+ "film_s": 56.0,
+ "buffer_post_ids": [],
+ "history": [
+  "2026-12-10T18:20 run started by hand after LONGFORM.md was missing; LONGFORM.md and the 16:9 engine created this run",
+  "2026-12-10T18:25 script, voice (Orus, 50.4 s), alignment pocketsphinx, film source; rendering"
+ ]
+}
