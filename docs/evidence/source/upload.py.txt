@@ -1,0 +1,201 @@
+"""Upload every video waiting in queue/ to YouTube with all its details, then move it to uploaded/.
+
+Each queue item is a folder:
+    queue/<YYYY-MM-DD_slug>/
+        video.mp4        the video (required)
+        meta.json        title, description, tags, privacy ... (required, see README)
+        captions.srt     subtitles (optional, named in meta.json "captions")
+        thumbnail.jpg    custom thumbnail (optional; needs a verified channel)
+
+Credentials come from environment variables (GitHub Actions secrets), never from files:
+    YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+
+Usage:
+    python youtube/upload.py            # upload everything in queue/
+    python youtube/upload.py --check    # only validate the queue (no credentials needed)
+"""
+import json
+import os
+import shutil
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE, DONE = ROOT / "queue", ROOT / "uploaded"
+REQUIRED = ["title", "description", "privacyStatus"]
+
+
+def load_items():
+    items = []
+    for d in sorted(p for p in QUEUE.iterdir() if p.is_dir()):
+        meta_path, video = d / "meta.json", d / "video.mp4"
+        problems = []
+        if not video.is_file():
+            problems.append("missing video.mp4")
+        meta = {}
+        if not meta_path.is_file():
+            problems.append("missing meta.json")
+        else:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            problems += [f"meta.json missing '{k}'" for k in REQUIRED if not meta.get(k)]
+            if len(meta.get("title", "")) > 100:
+                problems.append("title longer than 100 characters")
+            if len(meta.get("description", "").encode("utf-8")) > 5000:
+                problems.append("description longer than 5000 bytes")
+            if sum(len(t) for t in meta.get("tags", [])) > 450:
+                problems.append("tags longer than ~500 characters in total")
+            cap = (meta.get("captions") or {}).get("file")
+            if cap and not (d / cap).is_file():
+                problems.append(f"captions file {cap} not found")
+        items.append((d, meta, problems))
+    return items
+
+
+def youtube_client():
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
+    creds = Credentials(
+        token=None,
+        refresh_token=os.environ["YT_REFRESH_TOKEN"].strip(),
+        client_id=os.environ["YT_CLIENT_ID"].strip(),
+        client_secret=os.environ["YT_CLIENT_SECRET"].strip(),
+        token_uri="https://oauth2.googleapis.com/token",
+        scopes=["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"],
+    )
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def video_body(meta):
+    snippet = {
+        "title": meta["title"],
+        "description": meta["description"],
+        "tags": meta.get("tags", []),
+        "categoryId": str(meta.get("categoryId", "27")),
+        "defaultLanguage": meta.get("defaultLanguage", "en"),
+        "defaultAudioLanguage": meta.get("defaultAudioLanguage", "en"),
+    }
+    status = {
+        "privacyStatus": meta["privacyStatus"],
+        "selfDeclaredMadeForKids": bool(meta.get("madeForKids", False)),
+        "license": meta.get("license", "youtube"),
+        "embeddable": bool(meta.get("embeddable", True)),
+        "publicStatsViewable": bool(meta.get("publicStatsViewable", True)),
+        "containsSyntheticMedia": bool(meta.get("containsSyntheticMedia", True)),
+    }
+    if meta.get("publishAt"):  # scheduled release: video stays private until this time (ISO 8601)
+        status["privacyStatus"] = "private"
+        status["publishAt"] = meta["publishAt"]
+    body = {"snippet": snippet, "status": status}
+    if meta.get("recordingDate"):
+        body["recordingDetails"] = {"recordingDate": meta["recordingDate"]}
+    return body
+
+
+def upload_one(yt, folder, meta):
+    from googleapiclient.http import MediaFileUpload
+
+    body = video_body(meta)
+    parts = ",".join(body.keys())
+    media = MediaFileUpload(str(folder / "video.mp4"), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part=parts, body=body, media_body=media, notifySubscribers=bool(meta.get("notifySubscribers", False)))
+    resp, tries = None, 0
+    while resp is None:
+        try:
+            status, resp = req.next_chunk()
+            if status:
+                print(f"  uploading {int(status.progress() * 100)}%", flush=True)
+        except Exception as e:  # retry transient network/5xx errors, not sign-in problems
+            if "invalid_client" in str(e) or "invalid_grant" in str(e) or "unauthorized_client" in str(e):
+                raise RuntimeError(f"Google sign-in failed ({e}). Check the three YT_ secrets; see SETUP.md.") from e
+            tries += 1
+            if tries > 6:
+                raise
+            print(f"  retry {tries}: {e}", flush=True)
+            time.sleep(2 ** tries)
+    vid = resp["id"]
+    print(f"  uploaded: https://youtu.be/{vid}  (privacy {resp['status']['privacyStatus']})", flush=True)
+    result = {"videoId": vid, "url": f"https://youtu.be/{vid}", "studio": f"https://studio.youtube.com/video/{vid}/edit",
+              "privacy": resp["status"]["privacyStatus"], "uploadedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "warnings": []}
+
+    cap = meta.get("captions") or {}
+    if cap.get("file"):
+        try:
+            yt.captions().insert(
+                part="snippet",
+                body={"snippet": {"videoId": vid, "language": cap.get("language", "en"), "name": cap.get("name", "English"), "isDraft": False}},
+                media_body=MediaFileUpload(str(folder / cap["file"]), mimetype="application/octet-stream"),
+            ).execute()
+            print("  captions added", flush=True)
+        except Exception as e:
+            result["warnings"].append(f"captions: {e}")
+            print(f"  WARNING captions: {e}", flush=True)
+
+    thumb = meta.get("thumbnail")
+    if thumb and (folder / thumb).is_file():
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(folder / thumb))).execute()
+            print("  thumbnail set", flush=True)
+        except Exception as e:  # custom thumbnails need a phone-verified channel
+            result["warnings"].append(f"thumbnail: {e}")
+            print(f"  WARNING thumbnail: {e}", flush=True)
+
+    if meta.get("playlistId"):
+        try:
+            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": meta["playlistId"],
+                                      "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+            print("  added to playlist", flush=True)
+        except Exception as e:
+            result["warnings"].append(f"playlist: {e}")
+    return result
+
+
+def main():
+    check_only = "--check" in sys.argv
+    QUEUE.mkdir(exist_ok=True)
+    items = load_items()
+    if not items:
+        print("queue is empty")
+        return 0
+    bad = [(d.name, p) for d, _, p in items if p]
+    for name, probs in bad:
+        print(f"[{name}] NOT READY: {'; '.join(probs)}")
+    if check_only:
+        print(f"{len(items) - len(bad)} ready, {len(bad)} not ready")
+        return 1 if bad else 0
+
+    missing = [v for v in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(v)]
+    if missing:
+        print(f"::error::GitHub secrets not set: {', '.join(missing)}. See SETUP.md.")
+        return 1
+    if all(p for _, _, p in items):
+        print("nothing ready to upload")
+        return 0
+    yt = youtube_client()
+    DONE.mkdir(exist_ok=True)
+    failed = 0
+    for folder, meta, probs in items:
+        if probs:
+            continue
+        print(f"[{folder.name}] {meta['title']}", flush=True)
+        try:
+            result = upload_one(yt, folder, meta)
+        except Exception as e:
+            failed += 1
+            print(f"  FAILED: {e}", flush=True)
+            continue
+        (folder / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        target = DONE / folder.name
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.move(str(folder), str(target))
+        # The workflow attaches video.mp4 to a GitHub Release (for phone download / Facebook / TikTok) and then
+        # deletes it from the repo, so the repo stays small. Record which folders were uploaded in this run.
+        with open(ROOT / "uploaded_now.txt", "a", encoding="utf-8") as f:
+            f.write(folder.name + "\n")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

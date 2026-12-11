@@ -20,6 +20,12 @@ to upload the owner's videos. No personal data from anyone else is collected or 
 including the Limited Use requirements. It uses YouTube API Services; see the
 <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
 <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<h2>Data retention and deletion</h2>
+<p>VN Uploader does not read or store any YouTube data. The only things it keeps are the owner's OAuth tokens (as
+encrypted secrets) and a log of the owner's own uploads (video ID, link, time) in the owner's private repository.
+To delete everything: revoke access at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>
+(VN Uploader → Delete all) and delete the repository secrets; the tokens stop working at once. Upload logs are deleted
+together with the repository. Videos already uploaded stay on the owner's channel until the owner deletes them in YouTube Studio.</p>
 <h2>Revoking access</h2>
 <p>Access can be removed at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 <h2>Contact</h2>
