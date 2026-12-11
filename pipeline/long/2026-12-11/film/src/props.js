@@ -291,3 +291,204 @@ export function rippleOverlay(target) {
   target.add(m);
   return m;
 }
+
+// ======================================================================
+// 2026-12-11 props: Röntgen's lab (all procedural)
+// ======================================================================
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
+export function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  t.redraw = (...a) => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); draw(g, w, h, ...a); t.needsUpdate = true; };
+  t.redraw(0);
+  return t;
+}
+
+export function labTable(w = 1.5, d = 0.75, h = 0.85) {
+  const M = materials(); const g = new THREE.Group();
+  g.add(box(w, 0.05, d, M.wood, [0, h - 0.025, 0]));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(0.06, h - 0.05, 0.06, M.woodDark, [sx * (w / 2 - 0.07), (h - 0.05) / 2, sz * (d / 2 - 0.07)]));
+  g.add(box(w - 0.14, 0.08, 0.03, M.woodDark, [0, h - 0.09, d / 2 - 0.07]));
+  return shadow(g);
+}
+
+// Crookes / Hittorf tube along x, centre at origin. setGlow(0..1)
+export function crookesTube() {
+  const M = materials(); const g = new THREE.Group();
+  const pts = [];
+  for (let i = 0; i <= 24; i++) { const a = i / 24; const x = -0.2 + a * 0.4; const r = 0.022 + 0.06 * Math.sin(Math.min(1, a * 1.25) * Math.PI * 0.5) * (a < 0.8 ? 1 : 1 - (a - 0.8) * 2.5); pts.push(new THREE.Vector2(Math.max(0.02, r), x)); }
+  const glassM = new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.32, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false, emissive: 0x7a55ff, emissiveIntensity: 0 });
+  const glass = new THREE.Mesh(new THREE.LatheGeometry(pts, 40), glassM); glass.rotation.z = -Math.PI / 2; g.add(glass);
+  for (const s of [-1, 1]) {
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.04, 20), M.copper); cap.rotation.z = Math.PI / 2; cap.position.x = s * 0.215; g.add(cap);
+  }
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.07, 10), M.steel); pin.position.set(0.05, 0.055, 0); g.add(pin);
+  const inner = glowSprite(0x9a7bff, 0.2); inner.material.opacity = 0; g.add(inner);
+  const inner2 = glowSprite(0x7dffb0, 0.1); inner2.position.x = 0.12; inner2.material.opacity = 0; g.add(inner2);
+  // clamp stand
+  const base = box(0.16, 0.025, 0.12, M.woodDark, [0, -0.1, 0]); g.add(base);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.1, 10), M.steelDark); rod.position.y = -0.05; g.add(rod);
+  g.setGlow = v => { glassM.emissiveIntensity = v * 0.9; inner.material.opacity = v * 0.8; inner2.material.opacity = v * 0.7; inner.scale.setScalar(0.18 + v * 0.06); };
+  g.glass = glass;
+  shadow(g); glass.castShadow = false;
+  return g;
+}
+
+// induction coil: wooden box + copper cylinder + two spark terminals
+export function inductionCoil() {
+  const M = materials(); const g = new THREE.Group();
+  g.add(box(0.34, 0.08, 0.18, M.woodDark, [0, 0.04, 0]));
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.28, 32), M.copper); c.rotation.z = Math.PI / 2; c.position.y = 0.15; g.add(c);
+  for (const s of [-1, 1]) {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.16, 8), M.steel); r.position.set(s * 0.12, 0.2, 0); g.add(r);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.014, 16, 12), M.steelBright); b.position.set(s * 0.12, 0.28, 0); g.add(b);
+  }
+  return shadow(g);
+}
+
+export function blackBox(w = 0.5, h = 0.2, d = 0.2) {
+  const m = std(0x16161a, { roughness: 0.95 });
+  const g = new THREE.Group();
+  const b = box(w, h, d, m); g.add(b); g.mesh = b;
+  // cardboard folds
+  const edge = std(0x26262c, { roughness: 0.9 });
+  g.add(box(w + 0.004, 0.006, d + 0.004, edge, [0, h / 2 - 0.02, 0]));
+  return shadow(g);
+}
+
+// fluorescent screen on a little stand, facing +z. setGlow(0..1)
+export function glowScreen(w = 0.24, h = 0.17) {
+  const M = materials(); const g = new THREE.Group();
+  const tex = canvasTex(256, 192, (c, W, H) => { c.fillStyle = '#e8e4c8'; c.fillRect(0, 0, W, H); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(160,170,120,${0.08 + (i % 7) * 0.02})`; c.fillRect((i * 97) % W, (i * 57) % H, 2, 2); } });
+  const fm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, emissive: 0x5cff8a, emissiveIntensity: 0 });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), fm); face.position.set(0, 0.16 + h / 2, 0.006); g.add(face);
+  g.add(box(w + 0.03, h + 0.03, 0.01, M.woodDark, [0, 0.16 + h / 2, 0]));
+  g.add(box(0.02, 0.16, 0.02, M.woodDark, [0, 0.08, -0.01]));
+  g.add(box(0.14, 0.02, 0.1, M.woodDark, [0, 0.01, -0.01]));
+  const glow = glowSprite(0x6dff9a, 0.6); glow.position.set(0, 0.16 + h / 2, 0.03); glow.material.opacity = 0; g.add(glow);
+  const light = new THREE.PointLight(0x6dff9a, 0, 3, 1.5); light.position.set(0, 0.16 + h / 2, 0.15); g.add(light);
+  g.center = new THREE.Vector3(0, 0.16 + h / 2, 0.01);
+  g.setGlow = v => { fm.emissiveIntensity = v * 0.9; glow.material.opacity = v * 0.22; glow.scale.setScalar(0.3 + v * 0.15); light.intensity = v * 2.0; };
+  shadow(g); return g;
+}
+
+// oil lamp: brass base, chimney, flame. setOn(0..1)
+export function oilLamp() {
+  const g = new THREE.Group();
+  const brass = new THREE.MeshPhysicalMaterial({ color: 0xc8963a, metalness: 1, roughness: 0.3 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.075, 0.03, 24), brass); base.position.y = 0.015; g.add(base);
+  const font = new THREE.Mesh(new THREE.SphereGeometry(0.065, 24, 16), brass); font.scale.y = 0.7; font.position.y = 0.08; g.add(font);
+  const chim = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.045, 0.16, 24, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.25, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false }));
+  chim.position.y = 0.2; g.add(chim);
+  const flame = glowSprite(0xffb050, 0.12); flame.position.y = 0.16; g.add(flame);
+  const flame2 = glowSprite(0xfff0c0, 0.05); flame2.position.y = 0.155; g.add(flame2);
+  const light = new THREE.PointLight(0xffb060, 1.5, 4, 1.5); light.position.y = 0.2; g.add(light);
+  g.setOn = v => { flame.material.opacity = v; flame2.material.opacity = v; flame.scale.setScalar(0.04 + 0.1 * v); light.intensity = 1.6 * v; };
+  shadow(g); chim.castShadow = false; return g;
+}
+
+// gold Nobel-style medal (generic design, no likeness): radius r, faces ±z
+export function medal(r = 0.3) {
+  const tex = canvasTex(512, 512, (c, W) => {
+    const g = c.createRadialGradient(W / 2, W / 2, 40, W / 2, W / 2, W / 2); g.addColorStop(0, '#fff4c0'); g.addColorStop(1, '#c8902c');
+    c.fillStyle = g; c.fillRect(0, 0, W, W);
+    c.strokeStyle = '#8a5a14'; c.lineWidth = 10; c.beginPath(); c.arc(W / 2, W / 2, W / 2 - 22, 0, 7); c.stroke();
+    c.lineWidth = 4; c.beginPath(); c.arc(W / 2, W / 2, W / 2 - 70, 0, 7); c.stroke();
+    // laurel
+    c.fillStyle = '#9a6a1c';
+    for (let i = 0; i < 18; i++) for (const s of [-1, 1]) { const a = Math.PI / 2 + s * (0.5 + i * 0.12); const x = W / 2 + Math.cos(a) * (W / 2 - 100), y = W / 2 + Math.sin(a) * (W / 2 - 100); c.save(); c.translate(x, y); c.rotate(a + s * 0.6); c.beginPath(); c.ellipse(0, 0, 16, 7, 0, 0, 7); c.fill(); c.restore(); }
+    c.fillStyle = '#7a4c10'; c.textAlign = 'center'; c.font = '700 58px Cap, sans-serif'; c.fillText('PHYSICS', W / 2, W / 2 - 4); c.font = '700 74px Cap, sans-serif'; c.fillText('1901', W / 2, W / 2 + 78);
+    c.font = '700 34px Cap, sans-serif'; c.fillText('★', W / 2, W / 2 - 92);
+  });
+  tex.center.set(0.5, 0.5); tex.rotation = Math.PI / 2;
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xffd27a, map: tex, bumpMap: tex, bumpScale: 3, metalness: 1, roughness: 0.25, clearcoat: 0.6 });
+  const edge = new THREE.MeshPhysicalMaterial({ color: 0xe0a83c, metalness: 1, roughness: 0.3 });
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, r * 0.12, 64), [edge, gold, gold]);
+  m.rotation.x = Math.PI / 2;
+  const g = new THREE.Group(); g.add(m);
+  const ribbon = new THREE.Mesh(new THREE.PlaneGeometry(r * 0.5, r * 1.6), std(0x1f4fa8, { side: THREE.DoubleSide }));
+  ribbon.position.set(0, r * 1.6, -0.01); g.add(ribbon);
+  return shadow(g);
+}
+
+// a flat card with drawn content (sign, calendar, document, chalkboard)
+export function card(w, h, draw, { frame = null, emissive = false, px = 512 } = {}) {
+  const tex = canvasTex(px, Math.round(px * h / w), draw);
+  const mat = emissive ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 });
+  const g = new THREE.Group();
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); face.position.z = 0.004; g.add(face);
+  if (frame) { const M = materials(); g.add(box(w + 0.06, h + 0.06, 0.02, frame === 'wood' ? M.woodDark : std(frame), [0, 0, -0.008])); }
+  g.tex = tex; g.face = face;
+  return shadow(g);
+}
+
+// X-ray of a hand (bones + ring) drawn on a canvas, bright on dark. reveal(0..1)
+export function drawXrayHand(c, W, H, k = 1) {
+  c.fillStyle = '#05070c'; c.fillRect(0, 0, W, H);
+  const cx = W / 2, by = H * 0.95; const s = H / 1000;
+  c.save(); c.translate(cx, 0); c.scale(s, s);
+  // soft flesh
+  c.globalAlpha = 0.35 * k; c.fillStyle = '#6b7f99';
+  c.beginPath(); c.ellipse(0, 650, 230, 260, 0, 0, 7); c.fill();
+  const fingers = [[-170, 430, -0.32, 3, 150], [-85, 330, -0.1, 3, 250], [0, 310, 0, 3, 270], [85, 330, 0.1, 3, 250], [160, 400, 0.25, 3, 200]];
+  const thumb = [-240, 640, -0.85, 2, 170];
+  for (const [x, y, a, n, L] of [...fingers.slice(1), thumb, fingers[0]]) { c.save(); c.translate(x, y + 120); c.rotate(a); c.beginPath(); c.ellipse(0, -L / 2, 44, L / 2 + 40, 0, 0, 7); c.fill(); c.restore(); }
+  c.fillRect(-150, 800, 300, 260);
+  // bones
+  c.globalAlpha = k; c.fillStyle = '#e8f2ff'; c.shadowColor = '#9fd0ff'; c.shadowBlur = 18;
+  const bone = (x, y, w, h, a) => { c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.ellipse(0, 0, w, h, 0, 0, 7); c.fill(); c.restore(); };
+  const fl = [fingers[1], fingers[2], fingers[3], fingers[4], fingers[0]];
+  const meta = [[-50, 590, -0.06], [0, 580, 0], [55, 590, 0.07], [115, 610, 0.16], [-130, 640, -0.2]];
+  for (let f = 0; f < 5; f++) {
+    const [mx, my, ma] = meta[f]; bone(mx, my, 17, 95, ma);
+    const [x, y, a, n, L] = fl[f]; const seg = L / n;
+    for (let i = 0; i < n; i++) { const d = 120 + seg * (i + 0.5); bone(x + Math.sin(a) * (d - 120) * 1.2, y + 120 - Math.cos(a) * (d - 120) * 1.15 + 20, 14 - i * 2, seg / 2 - 10, a); }
+  }
+  { const [x, y, a, n, L] = thumb; bone(-185, 700, 18, 70, -0.7); for (let i = 0; i < n; i++) bone(x - 30 - i * 70 * Math.sin(-a), y + 40 - i * 70 * Math.cos(a) - 30, 15, 38, a); }
+  for (let i = 0; i < 8; i++) bone(-70 + (i % 4) * 46, 740 + Math.floor(i / 4) * 44, 22, 20, 0);
+  bone(-55, 930, 26, 130, 0.03); bone(50, 930, 22, 130, -0.03);
+  // wedding ring on the ring finger (4th: fingers[3])
+  c.shadowBlur = 30; c.shadowColor = '#ffffff';
+  { const [x, y, a] = fingers[3]; c.save(); c.translate(x + Math.sin(a) * 30, y + 120 - 70); c.rotate(a); c.fillStyle = '#ffffff'; c.fillRect(-32, -13, 64, 26); c.restore(); }
+  c.restore();
+}
+
+export function xmasTree(hgt = 1.4) {
+  const g = new THREE.Group();
+  const gm = std(0x1f6b3a, { roughness: 0.8 });
+  for (let i = 0; i < 4; i++) { const cn = new THREE.Mesh(new THREE.ConeGeometry(0.5 - i * 0.1, hgt * 0.38, 20), gm); cn.position.y = 0.25 + i * hgt * 0.2; g.add(cn); }
+  g.add(box(0.08, 0.2, 0.08, materials().woodDark, [0, 0.1, 0]));
+  const r = rng(7);
+  const cols = [0xd8342c, 0xf2c14e, 0x3a7bd5, 0xeeeeee];
+  for (let i = 0; i < 18; i++) { const y = 0.3 + r() * hgt * 0.65; const rad = (0.5 - (y - 0.25) / hgt * 0.42) * 0.85; const a = r() * 7; const b = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), std(cols[i % 4], { roughness: 0.25, metalness: 0.4 })); b.position.set(Math.cos(a) * rad, y, Math.sin(a) * rad); g.add(b); }
+  const star = glowSprite(0xffe08a, 0.25); star.position.y = 0.3 + hgt * 0.75; g.add(star);
+  const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.06), std(0xffd04a, { emissive: 0xffb020, emissiveIntensity: 0.8 })); st.position.y = star.position.y; g.add(st);
+  return shadow(g);
+}
+
+// red stage curtain (folds), width w height h, facing +z
+export function curtain(w = 8, h = 4) {
+  const geo = new THREE.PlaneGeometry(w, h, 160, 1);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 9) * 0.06 + Math.sin(p.getX(i) * 3.1) * 0.04);
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0x8a1020, roughness: 0.55, sheen: 1, sheenColor: new THREE.Color(0xff6070) }));
+  m.position.y = h / 2; m.receiveShadow = true;
+  return m;
+}
+
+// deterministic falling confetti: update(t)
+export function confetti(n = 160, area = [3, 2.5, 1.5], seed = 5) {
+  const r = rng(seed); const g = new THREE.Group();
+  const cols = [0xffd34a, 0xff5a5a, 0x5ab0ff, 0x7dff9a, 0xffffff];
+  const geo = new THREE.PlaneGeometry(0.03, 0.018);
+  const P = [];
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: cols[i % 5], side: THREE.DoubleSide, roughness: 0.5, metalness: 0.3 }));
+    P.push({ m, x: (r() - 0.5) * area[0], y: area[1] + r() * 2.5, z: (r() - 0.5) * area[2], v: 0.45 + r() * 0.35, w: r() * 6, ph: r() * 7 }); g.add(m);
+  }
+  g.update = t => { for (const q of P) { const y = q.y - q.v * t; q.m.visible = y > 0.02; q.m.position.set(q.x + Math.sin(t * 1.7 + q.ph) * 0.08, y, q.z); q.m.rotation.set(t * q.w + q.ph, t * q.w * 0.7, q.ph); } };
+  g.update(0);
+  return g;
+}

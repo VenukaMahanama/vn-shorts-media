@@ -120,14 +120,14 @@ function buildHead(M, { helmet = false, hood = false } = {}) {
   const quiff = sph(0.07, M.hair, [0.01, 0.19, 0.035], [1.1, 0.55, 0.9]); quiff.rotation.z = -0.2; head.add(quiff);
   for (const s of [-1, 1]) head.add(sph(0.02, M.hair, [s * 0.083, 0.118, -0.002], [0.32, 1.3, 0.9]));
   // goatee + moustache
-  jaw.add(sph(0.02, M.beard, [0, -0.055, 0.088], [1.0, 1.1, 0.45]));
+  const goat = sph(0.02, M.beard, [0, -0.055, 0.088], [1.0, 1.1, 0.45]); jaw.add(goat); parts.goat = goat;
   const mst = new THREE.Mesh(new THREE.CapsuleGeometry(0.0055, 0.042, 4, 8), M.beard);
   mst.scale.z = 0.6; mst.rotation.z = Math.PI / 2; mst.position.set(0, 0.043, 0.104); head.add(mst);
   parts.mst = mst;
   // stubble shell on jaw
   const stub = sph(0.071, M.beard, [0, -0.02, 0.022], [1.09, 0.76, 1.01], 32);
   stub.material = M.beard.clone(); stub.material.transparent = true; stub.material.opacity = 0.2;
-  jaw.add(stub);
+  jaw.add(stub); parts.stub = stub;
   // mouth
   const mouth = sph(0.02, M.mouth, [0, 0.026, 0.097], [1.1, 0.1, 0.45]); head.add(mouth);
   const lipU = sph(0.02, M.lip, [0, 0.031, 0.099], [1.1, 0.16, 0.42]); head.add(lipU);
@@ -137,6 +137,7 @@ function buildHead(M, { helmet = false, hood = false } = {}) {
     const hd = new THREE.Mesh(new THREE.SphereGeometry(0.135, 48, 24, 0, Math.PI * 2, 0, 2.0), M.cloth);
     hd.scale.set(0.95, 1.12, 1.08); hd.position.set(0, 0.095, -0.025); hd.rotation.x = -0.75; head.add(hd);
   }
+  parts.hair = hair; parts.quiff = quiff;
   shadowAll(head);
   function setMouth(v) {
     jaw.rotation.x = v * 0.22;
@@ -150,7 +151,7 @@ function buildHead(M, { helmet = false, hood = false } = {}) {
     parts['brow1'].rotation.z = Math.PI / 2 + 0.18 + v * 0.25;
     for (const s of [-1, 1]) parts['lid' + s].rotation.x = 0.25 + v * 0.9;
   }
-  return { head, jaw, setMouth };
+  return { head, jaw, setMouth, parts };
 }
 
 function fist(M, mat, side) {
@@ -216,7 +217,8 @@ export function makeHuman(outfit = 'plate', opts = {}) {
     const ank = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.11, 20), footMat); ank.position.y = 0.0; an.add(ank);
     if (!knight) { const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 20), legMat); cuff.position.y = 0.045; an.add(cuff); }
     const foot = sph(0.05, footMat, [0, -0.035, 0.05], [0.95, 0.62, 2.3]); an.add(foot);
-    if (!knight && outfit !== 'archer') for (let t = 0; t < 5; t++) an.add(sph(0.011 - t * 0.0008, M.skin, [s * (-0.03 + t * 0.014), -0.055, 0.155 - t * 0.008]));
+    if (opts.shoes) { foot.material = ank.material = opts.shoeMat || (opts.shoeMat = new THREE.MeshStandardMaterial({ color: 0x1a1210, roughness: 0.35 })); }
+    else if (!knight && outfit !== 'archer') for (let t = 0; t < 5; t++) an.add(sph(0.011 - t * 0.0008, M.skin, [s * (-0.03 + t * 0.014), -0.055, 0.155 - t * 0.008]));
     j[k + 'Hip'] = hip; j[k + 'Kn'] = kn; j[k + 'An'] = an;
   }
 
@@ -303,10 +305,46 @@ export function makeHuman(outfit = 'plate', opts = {}) {
     spine.add(rim(0.0, 0.03, 0.02, M.leather));
     for (const s of [1, -1]) { const k = s > 0 ? 'l' : 'r'; const b = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.047, 0.14, 24), M.leather); b.position.y = -0.17; j[k + 'El'].add(b); }
   }
+  // ----- civilian clothing options (VN 16:9 films) -----
+  // opts: { cloth, hair, beard (color | false), fullBeard, skirt (color), longHair, collar, skin }
+  const recolor = (from, color) => { if (color == null) return; const m = from.clone(); m.color = new THREE.Color(color); root.traverse(o => { if (o.isMesh && o.material === from) o.material = m; }); return m; };
+  if (opts.cloth != null) recolor(M.cloth, opts.cloth);
+  if (opts.skin != null) recolor(M.skin, opts.skin);
+  const hairM = opts.hair != null ? recolor(M.hair, opts.hair) : M.hair;
+  const P = H.parts || {};
+  if (opts.beard === false) { for (const k of ['goat', 'stub', 'mst']) if (P[k]) P[k].visible = false; }
+  else if (opts.beard != null) { recolor(M.beard, opts.beard); if (P.stub) P.stub.material.color.set(opts.beard); }
+  if (opts.fullBeard) {
+    const bm = new THREE.MeshStandardMaterial({ color: opts.beard || 0x4a3020, roughness: 0.95 });
+    const b = sph(0.075, bm, [0, -0.045, 0.045], [1.05, 1.25, 0.85], 32); H.jaw.add(b);
+    const b2 = sph(0.05, bm, [0, -0.11, 0.06], [1.0, 1.1, 0.8], 24); H.jaw.add(b2);
+    if (P.mst) { P.mst.material = bm; P.mst.scale.set(1.5, 1.6, 0.9); }
+    if (P.stub) P.stub.visible = false; if (P.goat) P.goat.visible = false;
+  }
+  if (opts.longHair) {
+    const hm = hairM;
+    const back = sph(0.115, hm, [0, 0.07, -0.04], [0.98, 1.25, 0.9], 32); H.head.add(back);
+    const bun = sph(0.06, hm, [0, 0.19, -0.07], [1, 0.85, 1], 24); H.head.add(bun);
+    if (P.quiff) P.quiff.scale.set(1.25, 0.5, 1.0);
+  }
+  if (opts.skirt != null) {
+    const sm = new THREE.MeshStandardMaterial({ color: opts.skirt, roughness: 0.85 });
+    const sk = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.34, 0.86, 40, 1, true), sm);
+    sk.material.side = THREE.DoubleSide; sk.position.y = -0.42; sk.scale.z = 0.85; pelvis.add(sk);
+    const wb = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.02, 8, 40), sm); wb.rotation.x = Math.PI / 2; wb.scale.y = 0.85; pelvis.add(wb);
+  }
+  if (opts.collar) {
+    const wm = new THREE.MeshStandardMaterial({ color: opts.collar, roughness: 0.6 });
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.07, 0.05, 24), wm); c.position.y = 0.37; chest.add(c);
+    if (opts.shirt !== false) { const sh = sph(0.05, wm, [0, 0.27, 0.112], [0.75, 1.1, 0.25], 24); chest.add(sh); }
+    if (opts.tie) { const t = sph(0.02, new THREE.MeshStandardMaterial({ color: opts.tie, roughness: 0.5 }), [0, 0.33, 0.112], [1.4, 0.9, 0.6]); chest.add(t); }
+  }
   shadowAll(root);
 
   const human = {
     root, j, armor, setMouth: H.setMouth,
+    // raised, worried brows (call after setMouth)
+    surprise(v) { const P = H.parts; for (const s of [-1, 1]) { const b = P['brow' + s]; b.position.y = 0.134 + 0.014 * v; b.rotation.z = Math.PI / 2 - s * 0.25 * v; P['lid' + s].rotation.x = 0.25 - 0.2 * v; } },
     // pose: { joint: [x,y,z] }, all others reset to rest
     setPose(p = {}) {
       for (const k of ['pelvis', 'spine', 'chest', 'neck', 'head', 'lSh', 'lEl', 'lWr', 'rSh', 'rEl', 'rWr', 'lHip', 'lKn', 'lAn', 'rHip', 'rKn', 'rAn']) {
