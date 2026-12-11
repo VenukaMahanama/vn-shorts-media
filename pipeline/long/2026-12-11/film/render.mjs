@@ -36,13 +36,15 @@ const browser = await launch(BR).catch(e => {
   console.log(`[render] could not start ${BR}; using Playwright's Chromium`);
   return launch('bundled');
 });
-const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const VERT = process.env.ASPECT === '9x16';   // ASPECT=9x16 node render.mjs ... -> vertical cut
+const VW = VERT ? 720 : 1280, VH = VERT ? 1280 : 720;
+const page = await browser.newPage({ viewport: { width: VW, height: VH } });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
-await page.goto(`http://127.0.0.1:${port}/index.html?render=1`);
+await page.goto(`http://127.0.0.1:${port}/index.html?render=1${VERT ? '&ar=v' : ''}`);
 await page.waitForFunction(() => window.renderAt && window.ready);
 await page.evaluate(() => window.ready);
-const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: 1280, height: 720 }, type: 'png' });
+const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: VW, height: VH }, type: 'png' });
 
 const [mode, a, b, c, d, e] = process.argv.slice(2);
 if (mode === 'stills') {
@@ -56,7 +58,8 @@ if (mode === 'stills') {
 } else {
   const fps = Number(b || 30), dur = await page.evaluate(() => window.DURATION);
   const from = Number(c || 0), to = Math.min(Number(d || dur), dur);
-  const n0 = Math.round(from * fps), n1 = Math.floor(to * fps);
+  // both ends rounded the same way, so halves rendered with a shared split time join with no gap
+  const n0 = Math.round(from * fps), n1 = d ? Math.round(to * fps) : Math.floor(to * fps);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', a], { stdio: ['pipe', 'inherit', 'inherit'] });
   const T0 = Date.now();
   for (let n = n0; n < n1; n++) {

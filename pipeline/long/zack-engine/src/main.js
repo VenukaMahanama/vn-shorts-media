@@ -7,7 +7,14 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { SHOTS, CAPTIONS, DURATION, FADES } from './shots.js';
 
-const W = 1280, H = 720;
+// ?ar=v renders the vertical 9:16 cut (720x1280, scaled to 1080x1920) of the same film.
+// Cameras keep their positions; the vertical fov is widened by VFOV (or a shot's update() may return { vfov }).
+const VERT = new URLSearchParams(location.search).get('ar') === 'v';
+const W = VERT ? 720 : 1280, H = VERT ? 1280 : 720;
+const VFOV = 1.55;
+window.VERT = VERT;
+document.getElementById('stage').style.width = W + 'px'; document.getElementById('stage').style.height = H + 'px';
+if (VERT) Object.assign(document.getElementById('cap').style, { top: '965px', fontSize: '50px', padding: '0 48px' });
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H);
@@ -86,14 +93,14 @@ const renderPass = new RenderPass(dummyScene, dummyCam);
 const bokeh = new BokehPass(dummyScene, dummyCam, { focus: 2, aperture: 0.002, maxblur: 0.01 });
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.25, 0.4, 1.6);
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.28 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.28 }, uAsp: { value: W / H } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig, uAsp; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*7.13) * 43758.5453); }
     void main(){ vec4 c = texture2D(tDiffuse, vUv);
-      vec2 q = vUv - 0.5; q.x *= 1.7778;
+      vec2 q = vUv - 0.5; q.x *= uAsp;
       c.rgb *= 1.0 - uVig * smoothstep(0.18, 0.62, length(q));
-      c.rgb += (h(vUv*1280.0) - 0.5) * 0.018;
+      c.rgb += (h(vUv*vec2(1280.0, 1280.0/uAsp)) - 0.5) * 0.018;
       gl_FragColor = c; }`,
 });
 composer.addPass(renderPass);
@@ -121,6 +128,8 @@ window.renderAt = (t) => {
   const lt = t - def.start;
   const r = shot.update(lt, t) || {};
   const cam = shot.camera;
+  const fov0 = cam.fov;
+  if (VERT) cam.fov = r.vfov ?? Math.min(80, fov0 * VFOV);
   cam.aspect = W / H; cam.updateProjectionMatrix();
   shot.scene.userData.sky.position.copy(cam.position);
   renderPass.scene = bokeh.scene = shot.scene;
@@ -135,6 +144,7 @@ window.renderAt = (t) => {
   renderer.toneMappingExposure = r.exposure ?? 1.0;
   grade.uniforms.uTime.value = t;
   composer.render();
+  cam.fov = fov0;
   // captions + fades
   const c = CAPTIONS.filter(c => t >= c[0]).pop();
   capEl.textContent = c && (c[2] == null || t < c[2]) ? c[1] : '';
