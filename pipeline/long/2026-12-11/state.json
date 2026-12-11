@@ -2,10 +2,17 @@
  "date": "2026-12-11",
  "format": "16:9",
  "publish_at": "2026-12-11T23:30:00+05:30",
- "stage": "script",
+ "stage": "voice",
  "slug": "the-glow-that-won-the-first-nobel-prize",
  "title": "The Green Glow That Won the First Nobel Prize",
  "niche": "science history / lucky discoveries",
  "why_trending": "Nobel Week: the 2026 Nobel Prizes were awarded in Stockholm on 10 December, the anniversary of Alfred Nobel's death; Röntgen won the very first physics prize in 1901.",
- "history": ["2026-12-11T00:45 script and sources written ahead at the owner's request; the 14:23 run uses them and starts at step 4"]
+ "history": [
+  "2026-12-11T00:45 script and sources written ahead at the owner's request; the 14:23 run uses them and starts at step 4",
+  "2026-12-11 run: voiced with Gemini Sadaltager (54.33 s), aligned with pocketsphinx"
+ ],
+ "voice": "Sadaltager",
+ "voice_seconds": 54.33,
+ "align_method": "pocketsphinx",
+ "duration": 59.33
 }
