@@ -11,7 +11,8 @@
   "2026-12-11T00:45 script and sources written ahead at the owner's request; the 14:23 run uses them and starts at step 4",
   "2026-12-11 run: voiced with Gemini Sadaltager (54.33 s), aligned with pocketsphinx",
   "2026-12-11 run: 15-shot Zack-style film rendered (0.87 s/frame), QA pass",
-  "2026-12-11 14:46 run: Buffer posts created, all three scheduled for 23:30 Asia/Colombo"
+  "2026-12-11 14:46 run: Buffer posts created, all three scheduled for 23:30 Asia/Colombo",
+  "2026-12-11 owner reply: this 1-minute video goes to YouTube only; TikTok and Facebook posts deleted, YouTube stays scheduled for 23:30"
  ],
  "voice": "Sadaltager",
  "voice_seconds": 54.33,
@@ -39,11 +40,11 @@
   },
   "tiktok": {
    "post_id": "6b1bbf4360700427ded3d939",
-   "status": "scheduled"
+   "status": "deleted (owner: YouTube only)"
   },
   "facebook": {
    "post_id": "6b1bbf43c1057e0cdfecb8ec",
-   "status": "scheduled",
+   "status": "deleted (owner: YouTube only)",
    "type": "post"
   }
  }
