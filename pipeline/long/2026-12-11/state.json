@@ -2,7 +2,7 @@
  "date": "2026-12-11",
  "format": "16:9",
  "publish_at": "2026-12-11T23:30:00+05:30",
- "stage": "rendered",
+ "stage": "scheduled",
  "slug": "the-glow-that-won-the-first-nobel-prize",
  "title": "The Green Glow That Won the First Nobel Prize",
  "niche": "science history / lucky discoveries",
@@ -10,7 +10,8 @@
  "history": [
   "2026-12-11T00:45 script and sources written ahead at the owner's request; the 14:23 run uses them and starts at step 4",
   "2026-12-11 run: voiced with Gemini Sadaltager (54.33 s), aligned with pocketsphinx",
-  "2026-12-11 run: 15-shot Zack-style film rendered (0.87 s/frame), QA pass"
+  "2026-12-11 run: 15-shot Zack-style film rendered (0.87 s/frame), QA pass",
+  "2026-12-11 14:46 run: Buffer posts created, all three scheduled for 23:30 Asia/Colombo"
  ],
  "voice": "Sadaltager",
  "voice_seconds": 54.33,
@@ -26,5 +27,24 @@
   "end_title": "X-RAYS · 1895 readable 55.0-59.3 s; voice ends 54.3 s",
   "facts": "captions match sources.md"
  },
- "video": "videos/long/2026-12-11_the-glow-that-won-the-first-nobel-prize.mp4"
+ "video": "videos/long/2026-12-11_the-glow-that-won-the-first-nobel-prize.mp4",
+ "buffer": {
+  "organization": "My organization",
+  "asset_id": "6b1bbf344b2cc211c03daac6",
+  "dueAt": "2026-12-11T23:30:00+05:30",
+  "youtube": {
+   "post_id": "6b1bbf42fed779e3434924de",
+   "status": "scheduled",
+   "type": "regularVideo"
+  },
+  "tiktok": {
+   "post_id": "6b1bbf4360700427ded3d939",
+   "status": "scheduled"
+  },
+  "facebook": {
+   "post_id": "6b1bbf43c1057e0cdfecb8ec",
+   "status": "scheduled",
+   "type": "post"
+  }
+ }
 }
