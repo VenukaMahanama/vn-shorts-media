@@ -2,17 +2,29 @@
  "date": "2026-12-11",
  "format": "16:9",
  "publish_at": "2026-12-11T23:30:00+05:30",
- "stage": "voice",
+ "stage": "rendered",
  "slug": "the-glow-that-won-the-first-nobel-prize",
  "title": "The Green Glow That Won the First Nobel Prize",
  "niche": "science history / lucky discoveries",
  "why_trending": "Nobel Week: the 2026 Nobel Prizes were awarded in Stockholm on 10 December, the anniversary of Alfred Nobel's death; Röntgen won the very first physics prize in 1901.",
  "history": [
   "2026-12-11T00:45 script and sources written ahead at the owner's request; the 14:23 run uses them and starts at step 4",
-  "2026-12-11 run: voiced with Gemini Sadaltager (54.33 s), aligned with pocketsphinx"
+  "2026-12-11 run: voiced with Gemini Sadaltager (54.33 s), aligned with pocketsphinx",
+  "2026-12-11 run: 15-shot Zack-style film rendered (0.87 s/frame), QA pass"
  ],
  "voice": "Sadaltager",
  "voice_seconds": 54.33,
  "align_method": "pocketsphinx",
- "duration": 59.33
+ "duration": 59.33,
+ "qa": "pass",
+ "length_s": 59.29,
+ "qa_details": {
+  "ffprobe": "1920x1080, 24 fps, h264+aac, 59.29 s",
+  "loudness": "-14.6 LUFS integrated, peak -1.3 dBFS",
+  "blackdetect": "none (freezedetect none)",
+  "captions": "9 sampled cue times show the right text",
+  "end_title": "X-RAYS · 1895 readable 55.0-59.3 s; voice ends 54.3 s",
+  "facts": "captions match sources.md"
+ },
+ "video": "videos/long/2026-12-11_the-glow-that-won-the-first-nobel-prize.mp4"
 }
