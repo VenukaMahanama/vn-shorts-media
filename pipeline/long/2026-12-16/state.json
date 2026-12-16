@@ -1,12 +1,17 @@
 {
  "date": "2026-12-16",
  "format": "16:9",
- "stage": "script",
+ "stage": "rendering",
  "slug": "the-flight-shorter-than-a-jumbo-jets-wings",
  "title": "The First Flight Was Shorter Than a Jumbo Jet's Wings",
  "niche": "aviation history / anniversaries",
  "why_trending": "Wright Brothers Day is 17 December: the 123rd anniversary of the first powered flight (17 Dec 1903) is tomorrow, with the annual First Flight celebration at the Wright Brothers National Memorial, Kill Devil Hills.",
  "history": [
-  "2026-12-16 18:05 run: topic, sources and script written"
- ]
+  "2026-12-16 18:05 run: topic, sources and script written",
+  "2026-12-16 run: voiced with Gemini Schedar (45.33 s raw, slowed with atempo 0.91 to 49.81 s so the film reaches 55 s), aligned with pocketsphinx; 14-shot film written, stills checked in both shapes"
+ ],
+ "voice": "Schedar",
+ "voice_seconds": 49.81,
+ "align_method": "pocketsphinx",
+ "duration": 55.8
 }
