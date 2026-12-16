@@ -2,3 +2,8 @@ node_modules
 audio/
 stills/
 *.mp4
+stills2/
+vstills/
+*.log
+parts.txt
+vparts.txt
