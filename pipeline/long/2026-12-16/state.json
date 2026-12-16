@@ -1,17 +1,48 @@
 {
  "date": "2026-12-16",
  "format": "16:9",
- "stage": "rendering",
+ "stage": "ready",
  "slug": "the-flight-shorter-than-a-jumbo-jets-wings",
  "title": "The First Flight Was Shorter Than a Jumbo Jet's Wings",
  "niche": "aviation history / anniversaries",
  "why_trending": "Wright Brothers Day is 17 December: the 123rd anniversary of the first powered flight (17 Dec 1903) is tomorrow, with the annual First Flight celebration at the Wright Brothers National Memorial, Kill Devil Hills.",
  "history": [
   "2026-12-16 18:05 run: topic, sources and script written",
-  "2026-12-16 run: voiced with Gemini Schedar (45.33 s raw, slowed with atempo 0.91 to 49.81 s so the film reaches 55 s), aligned with pocketsphinx; 14-shot film written, stills checked in both shapes"
+  "2026-12-16 run: voiced with Gemini Schedar (45.33 s raw, slowed with atempo 0.91 to 49.81 s so the film reaches 55 s), aligned with pocketsphinx; 14-shot film written, stills checked in both shapes",
+  "2026-12-16 run: both cuts rendered (~1.9 s/frame), QA pass for both; files and UPLOAD.md pushed; YouTube bot not installed"
  ],
  "voice": "Schedar",
  "voice_seconds": 49.81,
  "align_method": "pocketsphinx",
- "duration": 55.8
+ "duration": 55.8,
+ "length_s": 55.79,
+ "qa": "pass",
+ "qa_details": {
+  "16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 55.79 s",
+   "loudness": "-14.9 LUFS integrated, peak -1.4 dBFS",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 26.5, 33.5, 48.0 s",
+   "end_title": "FIRST FLIGHT · 1903 readable 50.6-55.8 s; voice ends 49.8 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"
+  },
+  "9x16": {
+   "ffprobe": "1080x1920, 24 fps, h264+aac, 55.79 s",
+   "loudness": "-14.9 LUFS integrated, peak -1.4 dBFS",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 26.5, 33.5, 48.0 s",
+   "end_title": "readable",
+   "facts": "captions match sources.md",
+   "qa": "pass"
+  }
+ },
+ "video": "videos/long/2026-12-16_the-flight-shorter-than-a-jumbo-jets-wings.mp4",
+ "video_9x16": "videos/long/2026-12-16_the-flight-shorter-than-a-jumbo-jets-wings_9x16.mp4",
+ "links": {
+  "youtube_16x9": "https://raw.githubusercontent.com/VenukaMahanama/vn-shorts-media/main/videos/long/2026-12-16_the-flight-shorter-than-a-jumbo-jets-wings.mp4",
+  "tiktok_facebook_9x16": "https://raw.githubusercontent.com/VenukaMahanama/vn-shorts-media/main/videos/long/2026-12-16_the-flight-shorter-than-a-jumbo-jets-wings_9x16.mp4",
+  "upload_md": "https://github.com/VenukaMahanama/vn-shorts-media/blob/main/videos/long/2026-12-16_the-flight-shorter-than-a-jumbo-jets-wings_UPLOAD.md"
+ },
+ "youtube_bot": "not installed (.github/workflows/youtube-upload.yml and youtube/upload.py missing on main): download hand-off"
 }
