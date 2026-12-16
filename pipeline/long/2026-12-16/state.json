@@ -1,7 +1,7 @@
 {
  "date": "2026-12-16",
  "format": "16:9",
- "stage": "ready",
+ "stage": "notified",
  "slug": "the-flight-shorter-than-a-jumbo-jets-wings",
  "title": "The First Flight Was Shorter Than a Jumbo Jet's Wings",
  "niche": "aviation history / anniversaries",
@@ -10,7 +10,8 @@
   "2026-12-16 18:05 run: topic, sources and script written",
   "2026-12-16 run: voiced with Gemini Schedar (45.33 s raw, slowed with atempo 0.91 to 49.81 s so the film reaches 55 s), aligned with pocketsphinx; 14-shot film written, stills checked in both shapes",
   "2026-12-16 run: both cuts rendered (~1.9 s/frame), QA pass for both; files and UPLOAD.md pushed; YouTube bot not installed",
-  "2026-12-16 18:46 run: 23:00 download notification booked with send_later"
+  "2026-12-16 18:46 run: 23:00 download notification booked with send_later",
+  "2026-12-16 23:00 Asia/Colombo: download notification sent to the owner"
  ],
  "voice": "Schedar",
  "voice_seconds": 49.81,
