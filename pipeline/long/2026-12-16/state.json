@@ -9,7 +9,8 @@
  "history": [
   "2026-12-16 18:05 run: topic, sources and script written",
   "2026-12-16 run: voiced with Gemini Schedar (45.33 s raw, slowed with atempo 0.91 to 49.81 s so the film reaches 55 s), aligned with pocketsphinx; 14-shot film written, stills checked in both shapes",
-  "2026-12-16 run: both cuts rendered (~1.9 s/frame), QA pass for both; files and UPLOAD.md pushed; YouTube bot not installed"
+  "2026-12-16 run: both cuts rendered (~1.9 s/frame), QA pass for both; files and UPLOAD.md pushed; YouTube bot not installed",
+  "2026-12-16 18:46 run: 23:00 download notification booked with send_later"
  ],
  "voice": "Schedar",
  "voice_seconds": 49.81,
@@ -44,5 +45,9 @@
   "tiktok_facebook_9x16": "https://raw.githubusercontent.com/VenukaMahanama/vn-shorts-media/main/videos/long/2026-12-16_the-flight-shorter-than-a-jumbo-jets-wings_9x16.mp4",
   "upload_md": "https://github.com/VenukaMahanama/vn-shorts-media/blob/main/videos/long/2026-12-16_the-flight-shorter-than-a-jumbo-jets-wings_UPLOAD.md"
  },
- "youtube_bot": "not installed (.github/workflows/youtube-upload.yml and youtube/upload.py missing on main): download hand-off"
+ "youtube_bot": "not installed (.github/workflows/youtube-upload.yml and youtube/upload.py missing on main): download hand-off",
+ "notification": {
+  "booked_for": "2026-12-16T23:00:00+05:30",
+  "trigger_id": "trig_011DKV6UYqo2PTqZdS73zid2"
+ }
 }
