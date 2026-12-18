@@ -1,0 +1,14 @@
+# Sources: Could a Giant Worm Really Swim Through Sand?
+
+## The trend (last 48 hours)
+- Dune: Part Three (dir. Denis Villeneuve, Warner Bros.) opens in US cinemas on 18 December 2026, in IMAX: Wikipedia, https://en.wikipedia.org/wiki/Dune:_Part_Three ; Particle, https://particle.news/story/dune-part-three-set-for-dec-18-release-as-reviews-praise-performances-and-spectacle ; Nacionale, https://www.nacionale.com/en/articles/dune-part-three-reviews-is-dune-3-good-what-critics-say
+- Same weekend as Avengers: Doomsday; Boxoffice Pro weekend preview (published 16 Dec 2026) forecasts Dune: Part Three at $80M-$100M and Avengers: Doomsday at $400M-$425M: https://boxofficepro.com/weekend-preview-avengers-doomsday-x-dune-part-three-and-a-record-breaking-weekend/ ; IBTimes UK, https://www.ibtimes.co.uk/avengers-doomsday-eyes-270-million-us-opening-marvel-threatens-spider-mans-december-box-office-1838780
+- The film is only NAMED by the narrator; no film imagery, characters, creature design or logo is drawn. The worms, lizard, people and drive-in screen are our own generic designs.
+
+## Facts in the script
+- Biggest earthworms live in Australia: the giant Gippsland earthworm (Megascolides australis), Victoria. Museums Victoria: average 80-100 cm, maximum 200 cm, unconfirmed claims to 3 m: https://collections.museumsvictoria.com.au/species/14381 ; Dimensions.com: 1-3 m long: https://www.dimensions.com/element/giant-gippsland-earthworm-megascolides-australis . Script uses the cautious "about 2 metres".
+- "Longer than a grown-up is tall": 2 m vs typical adult height (~1.6-1.8 m). Shown with our character scaled to about 1.65 m.
+- Worms breathe through their skin, which must stay moist; they die if it dries: Colorado State University Extension, https://extension.colostate.edu/resource/earthworms ("Earthworms breathe through their skin and must be in an environment that has at least 40% moisture"); University of Pennsylvania, https://www.sas.upenn.edu/~glauren/earthworm.html ("A moist surface is necessary for oxygen to be absorbed").
+- Sandfish lizard (Scincus scincus), Sahara Desert, about 10 cm (4 in): dives into sand within half a second, presses its legs to its sides and swims with a snake-like travelling wave (Georgia Tech, Maladen, Goldman et al., Science, 17 July 2009): Georgia Tech, https://hg.gatech.edu/node/46266 ; PhysOrg (16 July 2009), https://phys.org/news/2009-07-reveals-small-lizard-tucks-legs.pdf ; Physics Today, https://physicstoday.aip.org/news/how-sandfish-lizards-swim-through-sand
+- 100 times longer -> weight x1,000,000 (volume scales with length cubed), strength x10,000 (muscle force scales with cross-section, length squared): the square-cube law, arithmetic (100^3 = 1,000,000; 100^2 = 10,000).
+- "It could never push through sand" and "sand-swimming monsters live only on the big screen" are the film's conclusion from the scaling argument, worded as a simple claim about a scaled-up earthworm.
