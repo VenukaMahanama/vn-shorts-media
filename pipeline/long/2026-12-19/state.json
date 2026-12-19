@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-19",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "avengers-doomsday-75-million-as-cash",
+ "title": "What Does Avengers: Doomsday's $75 Million Look Like?",
+ "youtube_title": "Avengers: Doomsday's $75M Night as a Stack of Cash 💵",
+ "niche": "film release -> money visualised (trending: Avengers: Doomsday record previews)",
+ "why_trending": "Avengers: Doomsday opened in US cinemas on 18 Dec 2026 after a record $75M in Thursday previews (TheWrap, Variety, Yahoo/Deadline, 18 Dec 2026).",
+ "voice": "Charon",
+ "voice_seconds": 50.45,
+ "voice_note": "Gemini raw 48.45 s, slowed with atempo 0.96",
+ "align_method": "pocketsphinx",
+ "duration": 56.5,
+ "length_s": 56.5,
+ "qa": "pass",
+ "qa_details": {
+  "16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 56.50 s, 50.1 MB",
+   "loudness": "-14.5 LUFS integrated",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 2.5 (made $75 million), 24.9 (weighs 3/4 of a tonne), 46.5 (as Mount Everest)",
+   "end_title": "$75M IN $1 BILLS = 8 KM TALL readable 51.0-56.5 s; voice ends 50.2 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"
+  }
+ },
+ "video": "videos/long/2026-12-19_avengers-doomsday-75-million-as-cash.mp4",
+ "thumbnail": "videos/long/2026-12-19_avengers-doomsday-75-million-as-cash_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-19_avengers-doomsday-75-million-as-cash_post.json",
+ "vn_poster": "NOT handed off: repository VenukaMahanama/vn-animated-shorts is not attached to this scheduled task (GitHub 403; add_repo not available in a scheduled run)",
+ "history": [
+  "2026-12-19 14:23 run: trend, sources, script, voice, 16-shot film, render, QA pass, thumbnail; VN Poster hand-off blocked (repo not attached)"
+ ]
+}
