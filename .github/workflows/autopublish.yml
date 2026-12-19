@@ -1,0 +1,62 @@
+name: VN Auto Publisher (YouTube + TikTok)
+
+# Drop a folder into publisher/inbox/ (video.mp4 + post.json [+ thumbnail.jpg]) and push.
+# The bot gives it the next free daily slot (publisher/slots.json) and posts it then.
+on:
+  push:
+    branches: [main]
+    paths: ["publisher/inbox/**", "publisher/slots.json"]
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may start it a few minutes late)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vn-autopublisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests
+
+      - name: Assign time slots to new videos
+        run: python publisher/scheduler.py
+
+      - name: Post what is due
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: |
+          python publisher/publish.py
+          python publisher/scheduler.py   # refresh SCHEDULE.md with the new states
+
+      - name: Save a rotated TikTok refresh token (optional, needs GH_PAT secret)
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          f="$RUNNER_TEMP/tiktok_new_refresh_token"
+          if [ -s "$f" ] && [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_REFRESH_TOKEN < "$f" && echo "TikTok refresh token updated"; fi
+          rm -f "$f"
+
+      - name: Commit schedule and status
+        run: |
+          git config user.name "VN Auto Publisher"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A publisher
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "publisher: update schedule/status [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done
+          exit 1

@@ -1,0 +1,25 @@
+{
+  "_help": "Edit the daily posting times here (24-hour clock, in the timezone below). Each new video in publisher/inbox/ takes the next free slot for each of its platforms.",
+  "timezone": "Asia/Colombo",
+  "slots": {
+    "youtube": ["06:30", "18:30", "21:30"],
+    "tiktok": ["07:00", "19:00", "22:00"]
+  },
+  "lead_minutes": 30,
+  "youtube": {
+    "privacy_when_due": "public",
+    "use_publish_at": true,
+    "category_id": "27",
+    "made_for_kids": false,
+    "contains_synthetic_media": true,
+    "notify_subscribers": true
+  },
+  "tiktok": {
+    "mode": "direct",
+    "privacy": "PUBLIC_TO_EVERYONE",
+    "is_aigc": true,
+    "disable_comment": false,
+    "disable_duet": false,
+    "disable_stitch": false
+  }
+}
