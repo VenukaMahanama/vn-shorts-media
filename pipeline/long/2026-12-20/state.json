@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-20",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "winter-solstice-closer-to-the-sun",
+ "title": "Winter Solstice: Why Is Earth Closer to the Sun in Winter?",
+ "youtube_title": "Winter Solstice: Why Is Earth Closer to the Sun in Winter? ☀️",
+ "niche": "holiday/astronomy -> why winter is cold although Earth is closest to the Sun (trending: 2026 December solstice)",
+ "why_trending": "December solstice on Mon 21 Dec 2026 at 20:50 UTC, the shortest day; covered 18-20 Dec 2026 (Boston Globe 19 Dec, Time Out 18 Dec, EarthSky updated 19 Dec).",
+ "voice": "Orus",
+ "voice_seconds": 51.17,
+ "voice_note": "Gemini raw 49.13 s, slowed with atempo 0.96",
+ "align_method": "pocketsphinx",
+ "duration": 56.5,
+ "length_s": 56.5,
+ "qa": "pass",
+ "qa_details": {
+  "16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 56.50 s, 38.0 MB",
+   "loudness": "-14.6 LUFS integrated",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 6.5 (Earth is getting), 23.5 (about 23.5°), 41.8 (longest day)",
+   "end_title": "SEASONS = TILT, NOT DISTANCE readable 51.9-56.5 s; voice ends ~51.2 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"
+  }
+ },
+ "video": "videos/long/2026-12-20_winter-solstice-closer-to-the-sun.mp4",
+ "thumbnail": "videos/long/2026-12-20_winter-solstice-closer-to-the-sun_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-20_winter-solstice-closer-to-the-sun_post.json",
+ "history": [
+  "2026-12-20 14:23 run: trend, sources, script, voice, 17-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"
+ ]
+}

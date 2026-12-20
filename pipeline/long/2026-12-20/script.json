@@ -1,0 +1,32 @@
+{
+ "title": "Winter Solstice: Why Is Earth Closer to the Sun in Winter?",
+ "slug": "winter-solstice-closer-to-the-sun",
+ "topic": "Trend: the 2026 December (winter) solstice is Monday 21 Dec 2026 at 20:50 UTC (3:50 pm ET), the shortest day in the Northern Hemisphere (Boston Globe 19 Dec, Time Out 18 Dec, EarthSky upd. 19 Dec, RMG). Angle: Earth reaches perihelion on 3 Jan 2027 (~147.1 million km), ~5 million km closer than at aphelion in early July (~152 million km). Seasons come from the ~23.4-23.5 degree axial tilt: low sun angle spreads light, short days. London ~7 h 50 min daylight; North Pole no sunrise between the September and March equinoxes; Southern Hemisphere has its longest day.",
+ "hook": "Monday is the shortest day of the year. But Earth is getting closer to the Sun.",
+ "film_style": "lowpoly-island",
+ "format": "16:9",
+ "style": "Read this as a lively, amazed, curious narrator for a one-minute video: clear, warm, a little playful, steady pace",
+ "chunks": [
+  {"say": "Monday is the shortest day of the year", "show": "Monday is the shortest day of the year"},
+  {"say": "in the northern half of the world.", "show": "in the northern half of the world."},
+  {"say": "But here's the strange part.", "show": "But here's the strange part."},
+  {"say": "Earth is getting closer to the Sun.", "show": "Earth is getting closer to the Sun."},
+  {"say": "On January third, we reach our closest point,", "show": "On January 3, we reach our closest point,"},
+  {"say": "about a hundred and forty-seven million kilometres away.", "show": "about 147 million km away."},
+  {"say": "In July, we're five million kilometres farther.", "show": "In July, we're 5 million km farther."},
+  {"say": "So why is it cold?", "show": "So why is it cold?"},
+  {"say": "Because Earth is tipped over.", "show": "Because Earth is tipped over."},
+  {"say": "Its axis leans about twenty-three and a half degrees.", "show": "Its axis leans about 23.5°."},
+  {"say": "In December, the north leans away from the Sun.", "show": "In December, the north leans away from the Sun."},
+  {"say": "Sunlight arrives at a low angle,", "show": "Sunlight arrives at a low angle,"},
+  {"say": "spreading the same light over more ground.", "show": "spreading the same light over more ground."},
+  {"say": "London gets under eight hours of daylight.", "show": "London gets under 8 hours of daylight."},
+  {"say": "At the North Pole, the Sun doesn't rise at all.", "show": "At the North Pole, the Sun doesn't rise at all."},
+  {"say": "Meanwhile, the south leans toward the Sun,", "show": "Meanwhile, the south leans toward the Sun,"},
+  {"say": "and gets its longest day.", "show": "and gets its longest day."},
+  {"say": "After Monday, northern days grow again.", "show": "After Monday, northern days grow again."},
+  {"say": "Closest to the Sun, yet cold up north.", "show": "Closest to the Sun, yet cold up north."},
+  {"say": "It was never the distance.", "show": "It was never the distance."},
+  {"say": "It's the tilt.", "show": "It's the tilt."}
+ ]
+}
