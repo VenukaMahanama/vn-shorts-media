@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-21",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "starship-double-catch-chopsticks",
+ "title": "SpaceX Will Try to Catch a Whole Rocket Today",
+ "youtube_title": "SpaceX Starship Double Catch Today: Catching a 124 m Rocket 🚀",
+ "niche": "space/tech -> Starship Flight 16: catching both stages with the tower's chopstick arms; 124 m rocket vs 93 m Statue of Liberty",
+ "why_trending": "Starship Flight 16 scrubbed 20 Dec 2026 by a ground propellant leak; retry Mon 21 Dec 2026, window 21:00 UTC; first attempt to catch both stages (Cosmic Herald, ShiftDelete, The Sun 21 Dec; Yahoo Finance 18 Dec).",
+ "voice": "Despina",
+ "voice_seconds": 51.41,
+ "align_method": "pocketsphinx",
+ "duration": 56.5,
+ "qa": "pass",
+ "qa_details": {"16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 56.50 s, 45.6 MB",
+   "loudness": "-14.3 LUFS integrated",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 9.6 (124 m tall), 29.4 (in 2024), 41.2 (on the same flight)",
+   "end_title": "2 CATCHES. 1 FLIGHT. readable 51.9-56.5 s; voice ends ~51.4 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"}},
+ "uncertain": "Launch is after the 21:30 SLT publish time; film says 'will try' and claims no result. Could slip to 22 Dec or 4 Jan.",
+ "video": "videos/long/2026-12-21_starship-double-catch-chopsticks.mp4",
+ "thumbnail": "videos/long/2026-12-21_starship-double-catch-chopsticks_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-21_starship-double-catch-chopsticks_post.json",
+ "history": ["2026-12-21 14:23 run: trend, sources, script, voice, 18-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}

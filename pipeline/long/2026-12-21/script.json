@@ -1,0 +1,31 @@
+{
+ "title": "SpaceX Will Try to Catch a Whole Rocket Today",
+ "slug": "starship-double-catch-chopsticks",
+ "topic": "Trend: SpaceX Starship Flight 16 from Starbase, Texas, rescheduled to Monday 21 Dec 2026, 75-min window from 21:00 UTC (3 pm CT) after a ground propellant leak scrubbed the 20 Dec attempt. First attempt to catch both stages (Super Heavy ~6.5 min after launch, ship ~22.5 h later) with the tower's 'chopstick' arms. Starship 124 m tall (Statue of Liberty ground to torch 93 m). Booster 72 m, 33 Raptors. First booster catch 13 Oct 2024 (Flight 5). First ship catch on Flight 15, 14 Nov 2026.",
+ "hook": "Today, SpaceX will try to catch a rocket taller than the Statue of Liberty. Both halves.",
+ "film_style": "lowpoly-island",
+ "format": "16:9",
+ "style": "Read this as a lively, amazed, curious narrator for a one-minute video: clear, warm, a little playful, steady pace",
+ "chunks": [
+  {"say": "Today, SpaceX will try to catch a rocket", "show": "Today, SpaceX will try to catch a rocket"},
+  {"say": "taller than the Statue of Liberty.", "show": "taller than the Statue of Liberty."},
+  {"say": "Both halves. With giant chopsticks.", "show": "Both halves. With giant chopsticks."},
+  {"say": "Starship is a hundred and twenty-four metres tall.", "show": "Starship is 124 m tall."},
+  {"say": "The statue, torch and all, is ninety-three.", "show": "The statue, torch and all, is 93 m."},
+  {"say": "Most rockets fly only once.", "show": "Most rockets fly only once."},
+  {"say": "But SpaceX built a tower with two huge arms.", "show": "But SpaceX built a tower with two huge arms."},
+  {"say": "First, the seventy-two metre booster falls back,", "show": "First, the 72 m booster falls back,"},
+  {"say": "about six and a half minutes after launch.", "show": "about 6.5 minutes after launch."},
+  {"say": "Engines fire, and the arms close.", "show": "Engines fire, and the arms close."},
+  {"say": "They first did that in twenty twenty-four.", "show": "They first did that in 2024."},
+  {"say": "Then the ship circles Earth for almost a day,", "show": "Then the ship circles Earth for almost a day,"},
+  {"say": "glides home through the heat of re-entry,", "show": "glides home through the heat of re-entry,"},
+  {"say": "and the arms catch it too.", "show": "and the arms catch it too."},
+  {"say": "Last month, that worked for the first time.", "show": "Last month, that worked for the first time."},
+  {"say": "But never both on the same flight.", "show": "But never both on the same flight."},
+  {"say": "If today works,", "show": "If today works,"},
+  {"say": "a whole orbital rocket comes home for the first time.", "show": "a whole orbital rocket comes home for the first time."},
+  {"say": "Catch it, refuel it, fly again.", "show": "Catch it, refuel it, fly again."},
+  {"say": "Chopsticks, for a skyscraper.", "show": "Chopsticks, for a skyscraper."}
+ ]
+}
