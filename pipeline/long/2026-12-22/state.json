@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-22",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "dune-imax-record-600-pound-film-reel",
+ "title": "Dune 3's IMAX Record and the 600-Pound Film Reel",
+ "youtube_title": "Dune Part Three IMAX Record: The 600-Pound, 11-Mile Film Reel 🎞️",
+ "niche": "film/tech -> Dune: Part Three's record $31.4M IMAX opening; how big real 15/70 IMAX film is (10x frame, 5.5 ft/s, 11 miles, 600 lb, 6 ft platter)",
+ "why_trending": "'Dunesday' weekend 18-20 Dec 2026: best domestic weekend ever; Dune: Part Three took a record $31.4M on IMAX (Boxoffice Pro 20 Dec, tbreak 20/21 Dec, Variety).",
+ "voice": "Iapetus (atempo 0.95)",
+ "voice_seconds": 49.97,
+ "align_method": "pocketsphinx",
+ "duration": 57.0,
+ "qa": "pass",
+ "qa_details": {"16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 57.00 s, 26.6 MB",
+   "loudness": "-14.1 LUFS integrated",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 2.5 (an IMAX record), 20.0 (10 times bigger), 39.5 (is about 11 miles long)",
+   "end_title": "11 MILES. 600 POUNDS. readable 50.75-57.0 s; voice ends ~50.0 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"}},
+ "uncertain": "11 miles / 600 lb are for a ~3-hour IMAX print (Oppenheimer 2023); the film says 'a 3-hour IMAX print', not Dune 3's own (shorter) print.",
+ "video": "videos/long/2026-12-22_dune-imax-record-600-pound-film-reel.mp4",
+ "thumbnail": "videos/long/2026-12-22_dune-imax-record-600-pound-film-reel_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-22_dune-imax-record-600-pound-film-reel_post.json",
+ "history": ["2026-12-22 14:23 run: trend, sources, script, voice, 16-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}
