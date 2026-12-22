@@ -1,0 +1,14 @@
+{
+ "youtube": {
+  "state": "scheduled_on_platform",
+  "video_id": "ct3XRncUmLI",
+  "url": "https://youtu.be/ct3XRncUmLI",
+  "studio": "https://studio.youtube.com/video/ct3XRncUmLI/edit",
+  "privacy": "private",
+  "publishAt": "2026-12-23T01:00:00.000Z",
+  "uploadStatus": "uploaded",
+  "error": null,
+  "updated": "2026-12-22T17:19+05:30",
+  "thumbnail": "set"
+ }
+}

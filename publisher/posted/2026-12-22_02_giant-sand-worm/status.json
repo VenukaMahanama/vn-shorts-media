@@ -1,0 +1,14 @@
+{
+ "youtube": {
+  "state": "scheduled_on_platform",
+  "video_id": "FPt4vaLeFXQ",
+  "url": "https://youtu.be/FPt4vaLeFXQ",
+  "studio": "https://studio.youtube.com/video/FPt4vaLeFXQ/edit",
+  "privacy": "private",
+  "publishAt": "2026-12-22T16:00:00.000Z",
+  "uploadStatus": "uploaded",
+  "error": null,
+  "updated": "2026-12-22T17:19+05:30",
+  "thumbnail": "set"
+ }
+}
