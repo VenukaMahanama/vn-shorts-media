@@ -1,0 +1,12 @@
+{
+  "platforms": ["youtube"],
+  "when": "2026-12-22T17:15",
+  "youtube": {
+    "title": "VN Auto Publisher - pipeline test (private)",
+    "description": "Private test upload from the VN Auto Publisher bot. Safe to delete.",
+    "tags": ["test"],
+    "categoryId": "27",
+    "privacyStatus": "private",
+    "containsSyntheticMedia": true
+  }
+}
