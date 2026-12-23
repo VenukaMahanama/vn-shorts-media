@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-23",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "mistletoe-biggest-genome-record",
+ "title": "Mistletoe Just Broke a DNA World Record",
+ "youtube_title": "Mistletoe Just Broke a World Record: 94 Billion Letters of DNA 🎄",
+ "niche": "science/records -> Guinness names European mistletoe the largest fully assembled genome (94 billion letters, ~30x human), reported 23 Dec 2026 just before Christmas",
+ "why_trending": "BBC News 23 Dec 2026 and wide same-day pickup: Guinness World Records title 'Largest plant genome (assembled)' for European mistletoe, two days before Christmas.",
+ "voice": "Vindemiatrix (atempo 1.07)",
+ "voice_seconds": 53.0,
+ "align_method": "pocketsphinx",
+ "duration": 58.0,
+ "qa": "pass",
+ "qa_details": {"16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 58.00 s, 50.8 MB",
+   "loudness": "-14.0 LUFS integrated",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 13.9 (3 billion), 34.0 (Almost nothing), 38.6 (is DNA it uses), 47.2 (letters)",
+   "end_title": "94 BILLION LETTERS OF DNA readable 53.55-58.0 s; voice ends ~53.0 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"}},
+ "uncertain": "BBC article read through NewsLantern's linked summary and Taylor Tailored's write-up (the proxy could not fetch bbc.co.uk directly); every number is also on the Guinness record page or Edinburgh/PacBio pages.",
+ "video": "videos/long/2026-12-23_mistletoe-biggest-genome-record.mp4",
+ "thumbnail": "videos/long/2026-12-23_mistletoe-biggest-genome-record_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-23_mistletoe-biggest-genome-record_post.json",
+ "history": ["2026-12-23 14:23 run: trend, sources, script, voice, 13-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}
