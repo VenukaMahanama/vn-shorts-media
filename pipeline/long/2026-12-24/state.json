@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-24",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "norad-santa-tracker-wrong-number",
+ "title": "NORAD Tracks Santa Began With a Wrong Number",
+ "youtube_title": "NORAD Tracks Santa Because of a Wrong Number in 1955 🎅",
+ "niche": "holidays/history -> NORAD Tracks Santa runs for its 71st year on Christmas Eve 2026; the 1955 misprinted store-ad phone number that reached CONAD's red hotline and Col. Harry Shoup",
+ "why_trending": "Christmas Eve 24 Dec 2026: NORAD Tracks Santa (71st year) covered by Stars and Stripes, FOX TV stations, WTOK, WFSB, Earth.com and PinkNews (14-24 Dec 2026); one of the top Christmas Eve searches every year.",
+ "voice": "Schedar (atempo 1.08)",
+ "voice_seconds": 55.25,
+ "align_method": "pocketsphinx",
+ "duration": 59.5,
+ "qa": "pass",
+ "qa_details": {"16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 59.50 s, ~54 MB",
+   "loudness": "-14.2 LUFS integrated, peak -0.2 dBFS (two-pass loudnorm gave -15.2; +1.3 dB with limiter)",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 2.0 (NORAD), 13.3 (newspaper), 27.5 (\"Is this Santa), 47.5 (1,000 volunteers)",
+   "end_title": "ONE WRONG NUMBER, 71 YEARS OF SANTA readable 55.85-59.5 s; voice ends ~55.2 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"}},
+ "uncertain": "The 1955 origin details (misprinted Sears ad, red hotline) are the widely told NORAD/family version; some historians doubt the red-phone part. Call counts differ by source (380,000 vs ~440,000), so the film says 'hundreds of thousands'.",
+ "video": "videos/long/2026-12-24_norad-santa-tracker-wrong-number.mp4",
+ "thumbnail": "videos/long/2026-12-24_norad-santa-tracker-wrong-number_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-24_norad-santa-tracker-wrong-number_post.json",
+ "history": ["2026-12-24 14:23 run: trend, sources, script, voice, 16-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}
