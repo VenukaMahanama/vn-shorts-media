@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-26",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "sydney-hobart-first-winner-feared-lost-at-sea",
+ "title": "The First Sydney to Hobart Winner Was Feared Lost at Sea",
+ "youtube_title": "Sydney to Hobart: The First Winner Was Feared Lost at Sea ⛵",
+ "niche": "sport / history -> 81st Sydney to Hobart Yacht Race (Boxing Day 2026); first race 1945: Rani, no radio, feared lost in a gale, won in 6 d 14 h 22 m; record Comanche 1 d 9 h 15 m 24 s (2017)",
+ "why_trending": "The 81st Sydney to Hobart started 1pm AEDT 26 Dec 2026 in Sydney Harbour (ABC News 26 Dec, StupidDope 23 Dec, Daily Digest 26 Dec).",
+ "voice": "Iapetus (no atempo)",
+ "voice_seconds": 50.97,
+ "align_method": "pocketsphinx",
+ "duration": 56.5,
+ "qa": "pass",
+ "qa_details": {
+  "16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 56.50 s, ~53 MB",
+   "loudness": "-14.2 LUFS integrated (two-pass loudnorm)",
+   "blackdetect": "none (freezedetect none)",
+   "captions": "cue text shown at 9.0 (for the 81st), 24.9 (Rani), 41.8 (1 day)",
+   "end_title": "LOST AT SEA... AND STILL WON readable 51.7-56.5 s; voice ends ~51.3 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"
+  }
+ },
+ "uncertain": "How Rani was first sighted differs between sources, so the film only says a white sail appeared near Hobart. 2026 fleet size differs (93 vs 100+), so not stated. vn-animated-shorts was not reachable from this run for the repeat check.",
+ "video": "videos/long/2026-12-26_sydney-hobart-first-winner-feared-lost-at-sea.mp4",
+ "thumbnail": "videos/long/2026-12-26_sydney-hobart-first-winner-feared-lost-at-sea_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-26_sydney-hobart-first-winner-feared-lost-at-sea_post.json",
+ "history": [
+  "2026-12-26 14:23 run: trend, sources, script, voice, 16-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"
+ ]
+}
