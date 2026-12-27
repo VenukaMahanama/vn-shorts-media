@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-27",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "webb-telescope-5-years-folded-too-big-for-rocket",
+ "title": "Webb Telescope Was Too Big for Its Rocket, So It Folded",
+ "youtube_title": "James Webb Telescope at 5: Too Big for Its Rocket, So It Folded 🔭",
+ "niche": "space / anniversary -> James Webb Space Telescope 5 years since launch (25 Dec 2021); 6.5 m mirror and tennis-court sunshield folded to fit the rocket, unfolded alone 1.5 million km away over 14 days with 344 single-point failures; below -220 C; fuel for ~20 years",
+ "why_trending": "Webb's 5th launch anniversary on 25 Dec 2026: NASA video (21-22 Dec 2026), BBC Sky at Night (25 Dec 2026), The Planetary Society Downlink (25 Dec 2026), Northrop Grumman, SSBCrack (25 Dec 2026).",
+ "voice": "Sadaltager (pauses over 0.6 s trimmed, atempo 1.05)",
+ "voice_seconds": 52.94,
+ "align_method": "pocketsphinx",
+ "duration": 58.0,
+ "qa": "pass",
+ "qa_details": {
+  "16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 58.00 s, ~37 MB",
+   "loudness": "-14.8 LUFS integrated (two-pass loudnorm)",
+   "blackdetect": "none; freezedetect only 56.6-58.0 s (end-title hold)",
+   "captions": "cue text shown at 9.6 (Its golden mirror), 24.6 (1.5 million km), 42.5 (below -220°C)",
+   "end_title": "FOLDED. LAUNCHED. OPENED. readable 53.6-58.0 s; voice ends ~52.9 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"
+  }
+ },
+ "uncertain": "Hot-side temperature and fairing width differ between sources, so neither number is used. '-220 °C' and 'about 20 years' are the cautious figures. vn-animated-shorts is not attached to this run, so it could not be checked for repeats. Small shading lines on the fuel-gauge card at 46-50 s (cosmetic).",
+ "video": "videos/long/2026-12-27_webb-telescope-5-years-folded-too-big-for-rocket.mp4",
+ "thumbnail": "videos/long/2026-12-27_webb-telescope-5-years-folded-too-big-for-rocket_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-27_webb-telescope-5-years-folded-too-big-for-rocket_post.json",
+ "history": [
+  "2026-12-27 14:23 run: trend, sources, script, voice, 17-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"
+ ]
+}
