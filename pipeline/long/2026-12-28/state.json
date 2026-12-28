@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-28",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "werwulf-do-wolves-really-howl-at-the-moon",
+ "title": "Werwulf Is Out: Do Wolves Really Howl at the Moon?",
+ "youtube_title": "Werwulf Is Out: Do Wolves Really Howl at the Moon? 🐺🌕",
+ "niche": "film release -> animal science: Robert Eggers' Werwulf opened 25 Dec 2026 (~$20M opening weekend); real wolves don't howl at the moon: noses up to carry sound ~10 km in forest / 16 km on tundra, howling to find packmates and hold territory, unique voices, chorus bluff (2 can sound like 4+), howl most at dusk/night/dawn",
+ "why_trending": "Werwulf's US opening on Christmas Day 2026, 4th at the Christmas weekend box office with ~$20M (Boxoffice Pro 27 Dec 2026; Deadline, Gold Derby, Wikipedia)",
+ "voice": "Iapetus (second take; first take was 60.3 s, too long)",
+ "voice_seconds": 53.17,
+ "align_method": "pocketsphinx",
+ "duration": 58.0,
+ "qa": "pass",
+ "qa_details": {"16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 58.00 s, ~52 MB",
+   "loudness": "-14.1 LUFS integrated (two-pass loudnorm)",
+   "blackdetect": "none; freezedetect none",
+   "captions": "cue text shown at 12.2 (between howling and the moon), 30.0 (This land is ours), 40.3 (sound like 4)",
+   "end_title": "NOT THE MOON. HOME. readable 53.75-58.0 s; voice ends ~53.4 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"}},
+ "uncertain": "Forest howl range varies by source (6-7 mi / ~10 km), so 'about 10 km' is used. The chorus 'two can sound like four' (Beau Geste effect) is worded as 'can sound like', as research presents it as likely rather than measured. Werwulf's $20M is a weekend estimate. vn-animated-shorts is not attached to this run, so it could not be checked for repeats.",
+ "video": "videos/long/2026-12-28_werwulf-do-wolves-really-howl-at-the-moon.mp4",
+ "thumbnail": "videos/long/2026-12-28_werwulf-do-wolves-really-howl-at-the-moon_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-28_werwulf-do-wolves-really-howl-at-the-moon_post.json",
+ "history": ["2026-12-28 14:23 run: trend, sources, script, voice, 18-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}
