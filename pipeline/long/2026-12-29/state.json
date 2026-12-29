@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-29",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "times-square-ball-drop-sailors-time-ball",
+ "title": "Times Square Ball Drop: Why Drop a Ball at New Year?",
+ "youtube_title": "Times Square Ball Drop: Why Do We Drop a Ball at New Year? ⚓",
+ "niche": "holiday -> history/science: Times Square readies its New Year's Eve ball; the ball drop copies sailors' time balls (Greenwich 1833, drops at 1 pm so ships set clocks); NY fireworks banned after hot ash, first ball lowered 31 Dec 1907 (iron+wood, 700 lb, 100 bulbs); today's ball 12.5 ft, 12,350 lb, 5,280 crystals (~17x heavier)",
+ "why_trending": "2027 numerals raised beside the Times Square ball (ABC7 NY, 26 Dec 2026); Waterford's 2027 crystal designs unveiled (Times Square Alliance, 27 Dec 2026); 'New Year's Eve ball design tease' on Virlo's 28 Dec 2026 trending list",
+ "voice": "Vindemiatrix (first take)",
+ "voice_seconds": 55.09,
+ "align_method": "pocketsphinx",
+ "duration": 59.5,
+ "qa": "pass",
+ "qa_details": {"16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 59.50 s, ~59 MB",
+   "loudness": "-14.0 LUFS integrated (two-pass loudnorm)",
+   "blackdetect": "none; freezedetect none",
+   "captions": "cue text shown at 10.8 (12,000 pounds), 36.8 (fell on the crowds), 48.6 (with 5,280 crystals)",
+   "end_title": "IT STARTED AT SEA readable 55.7-59.5 s; voice ends ~55.1 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"}},
+ "uncertain": "Ball weight: ABC7 says 'more than 12,000 lb', the Times Square Alliance 12,350 lb, so the narration says 'over 12,000' and '~17 times' (12,350/700 = 17.6). Royal Museums Greenwich says its time ball is currently out of service for restoration, so the film uses the past tense. Film engine started from the 2026-12-28 build of pipeline/long/zack-engine (same engine plus the accumulated prop library). vn-animated-shorts is not attached to this run, so it could not be checked for repeats.",
+ "video": "videos/long/2026-12-29_times-square-ball-drop-sailors-time-ball.mp4",
+ "thumbnail": "videos/long/2026-12-29_times-square-ball-drop-sailors-time-ball_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-29_times-square-ball-drop-sailors-time-ball_post.json",
+ "history": ["2026-12-29 14:23 run: trend, sources, script, voice, 14-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}
