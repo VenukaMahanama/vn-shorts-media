@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-30",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "harry-potter-philosophers-stone-real-hunt-phosphorus",
+ "title": "Harry Potter's Philosopher's Stone Was a Real Hunt",
+ "youtube_title": "Harry Potter's Philosopher's Stone Was Real... and Glowed 🧪",
+ "niche": "TV release -> history of science: HBO's Harry Potter series premiere record (46.8M viewers in 3 days); the philosopher's stone was a real alchemists' quest; Hennig Brand (Hamburg, 1669) boiled >1,000 gallons of rotting urine hoping for gold and found glowing phosphorus ('light-bearer'), the first new element since antiquity; phosphorus is in bones and DNA; red phosphorus is on matchbox strips",
+ "why_trending": "Skydance/WBD 28 Dec 2026: Harry Potter series debuts to record 46.8M global viewers in 3 days (HBO's biggest premiere); The Hype Magazine 29 Dec 2026; Deadline/Variety/NME headlines; #3 on Virlo trending 28 Dec 2026",
+ "voice": "Gacrux (first take)",
+ "voice_seconds": 55.33,
+ "align_method": "pocketsphinx",
+ "duration": 59.8,
+ "qa": "pass",
+ "qa_details": {
+  "16x9": {
+   "ffprobe": "1920x1080, 24 fps, h264+aac, 59.79 s, ~47 MB",
+   "loudness": "-13.9 LUFS integrated (two-pass loudnorm)",
+   "blackdetect": "none; freezedetect none",
+   "captions": "cue text shown at 4.5 (viewers in 3), 25.2 (1,000 gallons of it), 36.9 (that glowed in the dark!), 48.35 (DNA)",
+   "end_title": "LIGHT FROM PEE readable 56.0-59.8 s; voice ends 55.3 s",
+   "facts": "captions match sources.md",
+   "qa": "pass"
+  }
+ },
+ "uncertain": "Urine amount differs by source (about 1,200 gal, about 1,500 gal, 50-60 buckets), so the film says 'over 1,000 gallons'. 'First new element since ancient times' follows the sources' wording. Deadline/Variety/NME pages could not be fetched from the cloud (headlines only); the 46.8M figure is confirmed by the Skydance/WBD release and The Hype Magazine. vn-animated-shorts is not attached to this run, so it could not be checked for repeats.",
+ "video": "videos/long/2026-12-30_harry-potter-philosophers-stone-real-hunt-phosphorus.mp4",
+ "thumbnail": "videos/long/2026-12-30_harry-potter-philosophers-stone-real-hunt-phosphorus_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-30_harry-potter-philosophers-stone-real-hunt-phosphorus_post.json",
+ "history": [
+  "2026-12-30 14:23 run: trend, sources, script, voice, 16-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"
+ ]
+}
