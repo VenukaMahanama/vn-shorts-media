@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-31",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "kiribati-new-year-first-deleted-a-day",
+ "title": "The Country That Sees New Year First Once Deleted a Day",
+ "youtube_title": "New Year 2027 Arrived Here First... Because They Deleted a Day 🎆",
+ "niche": "Holiday -> geography/history: Kiritimati (Kiribati, UTC+14) is first to see New Year 2027; in 1995 Kiribati moved the date line around itself and its eastern islands skipped Saturday 31 Dec 1994 (Fri 30 Dec -> Sun 1 Jan); offices had shared only 4 working days a week; Line Islands went UTC-10 -> UTC+14; Caroline renamed Millennium Island (1997); last inhabited places ~25 h later",
+ "why_trending": "New Year's Eve 2026: Kiritimati first inhabited place to welcome 2027 at 10:00 UTC (pollar.news 31 Dec 2026; WION 29 Dec 2026; ETV Bharat and Mental Floss 26 Dec 2026)",
+ "voice": "Vindemiatrix (second take after adding two lines)",
+ "voice_seconds": 54.69,
+ "align_method": "pocketsphinx",
+ "duration": 59.69,
+ "qa": "pass",
+ "qa_details": {"16x9": {"ffprobe": "1920x1080, 24 fps, h264+aac, 59.67 s, ~54 MB", "loudness": "-13.9 LUFS integrated (two-pass loudnorm)", "blackdetect": "none; freezedetect none", "captions": "cue text shown at 17.9 (Sunday in the east), 32.4 (January 1), 45.7 (2000 first)", "end_title": "THEY SKIPPED A DAY! readable 55.1-59.7 s; voice ends 54.7 s", "facts": "captions match sources.md", "qa": "pass"}},
+ "uncertain": "'Monday in the west / Sunday in the east' simplifies a 22-23 hour gap (sources: west a calendar day / 24 h ahead). Kiritimati's midnight passed at 15:30 Sri Lanka time, before the 21:30 publish; the film is written so it stays true afterwards. vn-animated-shorts is not attached to this run, so it could not be checked for repeats.",
+ "video": "videos/long/2026-12-31_kiribati-new-year-first-deleted-a-day.mp4",
+ "thumbnail": "videos/long/2026-12-31_kiribati-new-year-first-deleted-a-day_thumbnail.jpg",
+ "post_json": "videos/long/2026-12-31_kiribati-new-year-first-deleted-a-day_post.json",
+ "history": ["2026-12-31 14:23 run: trend, sources, script, voice, 15-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}
