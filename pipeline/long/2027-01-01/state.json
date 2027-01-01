@@ -1,0 +1,21 @@
+{
+ "date": "2027-01-01",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "rose-parade-postponed-invented-to-brag-about-weather",
+ "title": "The Rose Parade Was Invented to Brag About the Weather",
+ "youtube_title": "Rose Parade 2027 Postponed by Rain, and It Began as a Weather Brag 🌹",
+ "niche": "Event -> history/how-it's-made: a storm moved the 2027 Rose Parade off New Year's Day (first weather postponement); the parade began in 1890 to show off Pasadena's mild winter (Holder: 'In New York, people are buried in snow. Here our flowers are blooming'); every inch of a float must be natural material; ~18 million flowers a year; seed-by-seed details; roses in vials; steel frames, nearly a year to build",
+ "why_trending": "Rose Parade 2027 postponed to Sat 2 Jan 2027, 8 a.m. PT, by an atmospheric-river storm (FOX Weather 30-31 Dec 2026; FOX 11 LA 30-31 Dec; Patch 31 Dec; EW/Yahoo 31 Dec)",
+ "voice": "Sadaltager (first take)",
+ "voice_seconds": 52.93,
+ "align_method": "pocketsphinx",
+ "duration": 57.93,
+ "qa": "pass",
+ "qa_details": {"16x9": {"ffprobe": "1920x1080, 24 fps, h264+aac, 57.92 s, ~72 MB", "loudness": "-14.8 LUFS integrated (two-pass loudnorm)", "blackdetect": "none; freezedetect none", "captions": "cue text shown at 3.0 (the Rose Parade), 34.0 (flowers a year), 44.0 (and almost a year)", "end_title": "RAIN ON THE PARADE! readable 53.6-57.9 s; voice ends 52.9 s", "facts": "captions match sources.md", "qa": "pass"}},
+ "uncertain": "Sources call it the first weather-related postponement (it was cancelled in WWII and in 2021 for COVID); the film says 'for the first time, a storm pushed the Rose Parade off New Year's Day', which matches. If the storm forces a further delay past 2 Jan, the on-screen calendar (Sat 2 Jan) would be out of date. vn-animated-shorts is not attached to this run, so it could not be checked for repeats.",
+ "video": "videos/long/2027-01-01_rose-parade-postponed-invented-to-brag-about-weather.mp4",
+ "thumbnail": "videos/long/2027-01-01_rose-parade-postponed-invented-to-brag-about-weather_thumbnail.jpg",
+ "post_json": "videos/long/2027-01-01_rose-parade-postponed-invented-to-brag-about-weather_post.json",
+ "history": ["2027-01-01 14:23 run: trend, sources, script, voice, 15-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}
