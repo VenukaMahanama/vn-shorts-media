@@ -1,0 +1,21 @@
+{
+ "date": "2027-01-02",
+ "format": "16:9 only (owner override 2026-12-18)",
+ "stage": "ready",
+ "slug": "quadrantids-meteor-shower-named-after-deleted-constellation",
+ "title": "The Meteor Shower Named After a Constellation That Vanished",
+ "youtube_title": "Quadrantids 2027: Named After a Constellation That Vanished ☄️",
+ "niche": "Space/astronomy event -> history: the Quadrantid meteor shower is named after Quadrans Muralis, a constellation Lalande made in 1795 (the mural quadrant instrument) that the IAU left off its 1922 list of 88; its stars went to Bootes; parent 2003 EH1 (~3 km, maybe a dead comet); peak only a few hours",
+ "why_trending": "First major meteor shower of 2027, peak ~3:25-3:30 UT 4 Jan 2027 (evening 3 Jan in N. America), thin crescent Moon (AMS Dec 2026; EarthSky; IBTimes 29 Dec 2026; WSMV 30 Dec 2026; RMG)",
+ "voice": "Orus (first take)",
+ "voice_seconds": 53.97,
+ "align_method": "pocketsphinx",
+ "duration": 58.97,
+ "qa": "pass",
+ "qa_details": {"16x9": {"ffprobe": "1920x1080, 24 fps, h264+aac, 58.96 s, ~40 MB", "loudness": "-14.6 LUFS integrated (two-pass loudnorm)", "blackdetect": "none; freezedetect none", "captions": "cue text shown at 7.0 (They're called the Quadrantids), 33.0 (88 official constellations), 42.5 (A 3 km)", "end_title": "QUICK, LOOK UP! readable 54.3-59.0 s; voice ends 54.0 s", "facts": "captions match sources.md", "qa": "pass"}},
+ "uncertain": "Meteor rates vary by source (AMS 'could exceed 100', NASA/RMG ~120, IMO ZHR 80, typical ~25/h), so the film says 'at their peak, they can flash 100+'. Sources differ on when the shower was first noticed (1825 vs 1830s), so the film says 'later'. The '88' on screen at ~33 s is slightly cut by the right edge but readable. vn-animated-shorts is not attached to this run, so it could not be checked for repeats.",
+ "video": "videos/long/2027-01-02_quadrantids-meteor-shower-named-after-deleted-constellation.mp4",
+ "thumbnail": "videos/long/2027-01-02_quadrantids-meteor-shower-named-after-deleted-constellation_thumbnail.jpg",
+ "post_json": "videos/long/2027-01-02_quadrantids-meteor-shower-named-after-deleted-constellation_post.json",
+ "history": ["2027-01-02 14:23 run: trend, sources, script, voice, 17-shot film, render, QA pass, thumbnail, hand-off files for VN Poster"]
+}
